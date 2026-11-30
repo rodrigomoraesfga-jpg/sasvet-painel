@@ -201,6 +201,35 @@ html[data-tema="claro"] .tag.Avencer{color:#a0620a} html[data-tema="claro"] .tag
 #aviso{display:none;padding:16px 20px;margin-bottom:16px;font-size:13.5px;line-height:1.55}
 #aviso.on{display:block}
 
+
+/* ---------- login ---------- */
+#login{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:var(--fundo)}
+#login.on{display:flex;animation:entra .6s both}
+#login::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 500px at 20% 10%,rgba(212,169,63,.22),transparent 60%),radial-gradient(800px 600px at 90% 100%,rgba(155,138,92,.25),transparent 60%);z-index:-1}
+#login .faixa-l{position:absolute;left:0;top:0;bottom:0;width:78px;background:#000;border-right:5px solid #9b8a5c}
+.caixa-login{width:min(440px,100%);margin-left:60px}
+.caixa-login .conteudo{padding:30px 30px 24px}
+.caixa-login .escudos{display:flex;justify-content:center;gap:16px;margin-bottom:14px}
+.caixa-login .escudos img{height:78px;filter:drop-shadow(0 0 12px rgba(212,169,63,.55))}
+.caixa-login h2{text-align:center;font-size:22px}
+.caixa-login .sub{text-align:center;color:var(--suave);font-size:13px;margin:4px 0 18px}
+.caixa-login label{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--suave);font-weight:700;margin-bottom:12px}
+input[type=text],input[type=password],input[type=number]{font-family:inherit;font-size:15px;color:var(--texto);background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:11px;padding:11px 12px;outline:none;transition:.25s;width:100%;margin-top:5px}
+html[data-tema="claro"] input[type=text],html[data-tema="claro"] input[type=password]{background:#fff}
+input:focus{border-color:var(--ouro);box-shadow:0 0 14px rgba(212,169,63,.4)}
+input[readonly]{opacity:.75}
+.caixa-login .btn{width:100%;justify-content:center;padding:12px;font-size:14px;margin-top:4px}
+.msg{min-height:20px;font-size:12.5px;margin:6px 0;color:var(--verm);font-weight:700}
+.msg.ok{color:var(--verde)}
+.proto{margin-top:14px;padding:10px 12px;border-radius:11px;background:rgba(212,169,63,.14);border:1px dashed var(--ouro);font-size:11.5px;line-height:1.45;color:var(--suave)}
+#quem{font-size:12px;color:var(--suave);text-align:right;line-height:1.35;max-width:230px}
+#quem b{color:var(--texto);display:block;font-size:12.5px}
+.form-us{display:grid;grid-template-columns:1fr 2fr 1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:900px){.form-us{grid-template-columns:1fr 1fr}}
+.form-us label{margin:0}
+.btn.peq{padding:6px 11px;font-size:12px}
+.btn.perigo:hover{border-color:var(--verm);box-shadow:0 0 14px rgba(255,93,108,.45)}
+
 /* ---------- folha para impressão ---------- */
 .folha{padding:22px 26px}
 .folha .cab{display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--ouro);padding-bottom:12px;margin-bottom:14px}
@@ -221,7 +250,7 @@ html[data-tema="claro"] .tag.Avencer{color:#a0620a} html[data-tema="claro"] .tag
 @media print{
   @page{size:A4 portrait;margin:10mm}
   html,body{background:#fff!important;color:#000!important}
-  body::before,body::after,header.topo,nav.abas,.noprint,#aviso,aside.faixa{display:none!important}
+  body::before,body::after,header.topo,nav.abas,.noprint,#aviso,aside.faixa,#login{display:none!important}
   #app{padding:0!important;max-width:none}
   .pagina{display:none!important}
   #pg-impressao{display:block!important;animation:none}
@@ -246,15 +275,32 @@ html[data-tema="claro"] .tag.Avencer{color:#a0620a} html[data-tema="claro"] .tag
 </style>
 </head>
 <body>
+<div id="login"><div class="faixa-l"></div>
+  <div class="led caixa-login"><div class="conteudo">
+    <div class="escudos"><img data-logo="pmmg" alt="Escudo da PMMG"><img data-logo="rocca" alt="Escudo da ROCCA"></div>
+    <h2>SAS VET · Painel Gerencial</h2>
+    <p class="sub" id="loginSub">Acesso restrito · informe seu número de polícia e senha</p>
+    <form id="formLogin" autocomplete="off">
+      <label>Número de polícia<input type="text" id="lgNum" inputmode="numeric" maxlength="8" autocomplete="username"></label>
+      <label id="lgNomeBox" style="display:none">Identificação<input type="text" id="lgNome" readonly></label>
+      <label>Senha<input type="password" id="lgSenha" autocomplete="current-password"></label>
+      <label id="lgConfBox" style="display:none">Confirme a senha<input type="password" id="lgConf" autocomplete="new-password"></label>
+      <div class="msg" id="lgMsg"></div>
+      <button class="btn ouro" id="lgBtn" type="submit">Entrar</button>
+    </form>
+    <p class="proto"><b>Protótipo de demonstração.</b> O acesso é verificado apenas neste navegador e não protege os dados da planilha. Para uso institucional, será necessária autenticação em servidor.</p>
+  </div></div></div>
 <aside class="faixa"><span class="vert">SAS VET · PMMG</span><img data-logo="pmmg" alt="Escudo da PMMG"></aside>
 <div id="app">
   <header class="topo led"><div class="conteudo" style="display:flex;align-items:center;gap:16px;padding:14px 20px;width:100%">
     <img data-logo="pmmg" alt="Escudo da PMMG"><img data-logo="rocca" alt="Escudo da ROCCA">
     <div><h1>SAS VET · Painel Gerencial</h1><p>Serviço de Assistência à Saúde dos Semoventes Caninos · Polícia Militar de Minas Gerais</p></div>
     <div class="espaco"></div>
+    <div id="quem"></div>
     <div id="estado" class="carr"><span class="bol"></span><span id="estadoTxt">Carregando…</span></div>
     <button class="btn" id="btnAtualizar" title="Buscar os dados novamente na planilha">⟳ Atualizar</button>
     <button class="btn" id="btnTema" title="Alternar tema claro/escuro">◐ Tema</button>
+    <button class="btn" id="btnSair" title="Encerrar a sessão">Sair</button>
   </div></header>
 
   <div id="aviso" class="led"><div class="conteudo" style="padding:16px 20px"></div></div>
@@ -336,6 +382,25 @@ html[data-tema="claro"] .tag.Avencer{color:#a0620a} html[data-tema="claro"] .tag
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Próximas ações (vacinas, vermífugo, avaliação)</h3><div class="corpo" id="f-agenda"></div></div></div>
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Histórico de registros do cão</h3><div class="corpo" id="f-hist"></div></div></div>
     </div>
+  </section>
+
+
+  <!-- USUÁRIOS (gestor) -->
+  <section class="pagina" id="pg-usuarios">
+    <div class="titulo-pg"><h2>Cadastro de usuários</h2><p>Somente o gestor cadastra usuários e define ou redefine senhas. Protótipo: o cadastro fica neste navegador.</p></div>
+    <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" style="padding:16px 18px"><h3>Cadastrar ou redefinir senha</h3><div class="corpo">
+      <form class="form-us" id="formUs" autocomplete="off">
+        <label>Número de polícia<input type="text" id="usNum" inputmode="numeric" maxlength="8"></label>
+        <label>Identificação (posto e nome)<input type="text" id="usNome"></label>
+        <label>Perfil<select id="usPerfil"><option>Consulta</option><option>Gestor</option></select></label>
+        <label>Senha provisória<input type="password" id="usSenha" autocomplete="new-password"></label>
+        <button class="btn ouro" type="submit">Salvar</button>
+      </form>
+      <div class="msg" id="usMsg"></div>
+    </div></div></div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Usuários cadastrados</h3><div class="corpo" id="usLista"></div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn peq" id="usExp">Exportar cadastro</button><label class="btn peq" style="cursor:pointer">Importar cadastro<input type="file" id="usImp" accept=".json" style="display:none"></label></div>
+    </div></div>
   </section>
 
   <!-- IMPRESSÃO -->
@@ -708,7 +773,7 @@ function renderImpressao() {
   if (!f) { el.innerHTML = `<div class="vazio">Escolha um cão na ficha individual.</div>`; return; }
   const { c, pend, ag, hist } = f;
   const tb = (cols, rows) => `<table><thead><tr>${cols.map(x => `<th>${x.n || x.k}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(x => { const v = r[x.k]; return v instanceof Date ? `<td>${fmtData(v)}</td>` : x.tag ? `<td>${tag(v)}</td>` : typeof v === "number" ? `<td class="n">${x.moeda ? fmtBRL(v) : fmtInt(v)}</td>` : `<td>${esc(v)}</td>`; }).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}">Sem registros.</td></tr>`}</tbody></table>`;
-  el.innerHTML = `<div class="cab"><img src="${LOGO_PMMG}" alt="Escudo da PMMG"><img src="${LOGO_ROCCA}" alt="Escudo da ROCCA"><div style="flex:1"><h3>SAS VET · FICHA SANITÁRIA INDIVIDUAL DO CÃO</h3><p>Polícia Militar de Minas Gerais · Serviço de Assistência à Saúde dos Semoventes Caninos</p></div><div style="text-align:right;font-size:12px"><b>Emitida em</b><br>${fmtData(HOJE)}</div></div>
+  el.innerHTML = `<div class="cab"><img src="${LOGO_PMMG}" alt="Escudo da PMMG"><img src="${LOGO_ROCCA}" alt="Escudo da ROCCA"><div style="flex:1"><h3>SAS VET · FICHA SANITÁRIA INDIVIDUAL DO CÃO</h3><p>Polícia Militar de Minas Gerais · Serviço de Assistência à Saúde dos Semoventes Caninos</p></div><div style="text-align:right;font-size:12px"><b>Emitida em</b><br>${fmtData(HOJE)}${SESSAO ? `<br><span style="font-size:10px;color:#555">por ${esc(SESSAO.nome)}</span>` : ""}</div></div>
     <div class="bloco"><div class="pares" style="grid-template-columns:1.1fr .8fr 1.6fr"><div class="par"><small>Cão</small><b style="font-size:20px">${esc(c["Cão"])}</b></div><div class="par"><small>Microchip</small><b>${esc(c["Microchip"] || "—")}</b></div><div class="par"><small>Canil</small><b>${esc(c["Canil"])}</b></div></div></div>
     <div class="bloco"><div class="pares">${infoFicha(c).map(([r, v]) => `<div class="par"><small>${r}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
     <div class="bloco"><div class="pares">${progFicha(c).map(([r, v]) => `<div class="par"><small>${r}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
@@ -727,11 +792,15 @@ const ICONES = {
   canis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
   eventos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.3-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.8 0 2.6 5 1.2 5 3.9 0 1-1 1.8-2.6 1.8-1.2 0-2.2-.5-2.6-1.4M12 6.5V8m0 8v1.5"/></svg>',
   ficha: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="5.5" cy="10" rx="2" ry="2.8"/><ellipse cx="9.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2" ry="2.8"/><path d="M12 11c3 0 6 3.2 6 6 0 2-1.6 3-3.2 3-1 0-1.8-.5-2.8-.5s-1.8.5-2.8.5C7.6 20 6 19 6 17c0-2.8 3-6 6-6z"/></svg>',
+  usuarios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 11l2 2 3-4"/></svg>',
   impressao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>'
 };
-const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores P1 a P5"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"]];
-$("#abas").innerHTML = PAGINAS.map(([id, nome]) => `<button data-ir="${id}">${ICONES[id]}${nome}</button>`).join("");
-$("#telhas").innerHTML = PAGINAS.slice(1).map(([id, nome, sub], i) => `<div class="telha led" data-ir="${id}" style="animation-delay:${i * 80}ms"><div class="conteudo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 18px;width:100%;min-height:170px">${ICONES[id]}<b>${nome.toUpperCase()}</b><small>${sub}</small></div></div>`).join("");
+const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores P1 a P5"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
+function montarNav() {
+  const lista = PAGINAS.filter(p => p[0] !== "usuarios" || (SESSAO && SESSAO.perfil === "Gestor"));
+  $("#abas").innerHTML = lista.map(([id, nome]) => `<button data-ir="${id}">${ICONES[id]}${nome}</button>`).join("");
+  $("#telhas").innerHTML = lista.slice(1).map(([id, nome, sub], i) => `<div class="telha led" data-ir="${id}" style="animation-delay:${i * 80}ms"><div class="conteudo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 18px;width:100%;min-height:170px">${ICONES[id]}<b>${nome.toUpperCase()}</b><small>${sub}</small></div></div>`).join("");
+}
 function ir(id) {
   document.querySelectorAll(".pagina").forEach(p => p.classList.toggle("ativa", p.id === "pg-" + id));
   document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("ativa", b.dataset.ir === id));
@@ -739,7 +808,7 @@ function ir(id) {
   if (carregou) renderPagina(id);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(b.dataset.ir); });
-function renderPagina(id) { ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, ficha: renderFicha, impressao: renderImpressao })[id]?.(); }
+function renderPagina(id) { ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, ficha: renderFicha, impressao: renderImpressao, usuarios: renderUsuarios })[id]?.(); }
 function renderTudo() { const a = document.querySelector(".pagina.ativa"); if (a) renderPagina(a.id.replace("pg-", "")); }
 document.querySelectorAll("#btnIrImprimir .ico,#btnImprimir .ico").forEach(e => e.innerHTML = ICONES.impressao);
 $("#btnAtualizar").onclick = carregar;
@@ -748,8 +817,121 @@ $("#btnIrImprimir").onclick = () => ir("impressao");
 $("#btnVoltarFicha").onclick = () => ir("ficha");
 $("#btnImprimir").onclick = () => window.print();
 try { const t = localStorage.getItem("sasvet-tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) { }
-ir((location.hash || "#menu").slice(1) in ICONES ? location.hash.slice(1) : "menu");
-carregar();
+function iniciarApp() {
+  montarNav();
+  const h = location.hash.slice(1);
+  ir(h in ICONES && (h !== "usuarios" || SESSAO.perfil === "Gestor") ? h : "menu");
+  carregar();
+}
+
+/* ================= acesso (protótipo) ================= */
+const GESTOR_INICIAL = { num: "1604883", nome: "Cap Rodrigo César de Moraes" };
+let SESSAO = null;
+const KU = "sasvet-usuarios", KS = "sasvet-sessao", KT = "sasvet-tentativas", DURACAO = 8 * 3600e3;
+const lerU = () => { try { return JSON.parse(localStorage.getItem(KU) || "[]"); } catch (e) { return []; } };
+const gravaU = u => { try { localStorage.setItem(KU, JSON.stringify(u)); return true; } catch (e) { return false; } };
+const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a)));
+const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function hashSenha(senha, salt) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 150000 }, k, 256));
+}
+async function novoRegistro(num, nome, perfil, senha) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return { num, nome, perfil, salt: b64(salt), hash: await hashSenha(senha, salt), criado: new Date().toISOString() };
+}
+const numOk = n => /^\d{6,8}$/.test(n);
+const senhaOk = s => s.length >= 8;
+function msgLogin(t, ok) { const m = $("#lgMsg"); m.textContent = t; m.className = "msg" + (ok ? " ok" : ""); }
+function sessaoAtual() {
+  try { const s = JSON.parse(sessionStorage.getItem(KS) || "null"); if (s && s.exp > Date.now() && lerU().some(u => u.num === s.num)) return s; } catch (e) { }
+  return null;
+}
+function abrirSessao(u) {
+  SESSAO = { num: u.num, nome: u.nome, perfil: u.perfil, exp: Date.now() + DURACAO };
+  try { sessionStorage.setItem(KS, JSON.stringify(SESSAO)); } catch (e) { }
+  $("#login").classList.remove("on");
+  $("#quem").innerHTML = `<b>${esc(SESSAO.nome)}</b>${esc(SESSAO.perfil)} · nº ${esc(SESSAO.num)}`;
+  iniciarApp();
+}
+function telaLogin() {
+  $("#login").classList.add("on");
+  const primeiro = lerU().length === 0;
+  $("#lgConfBox").style.display = $("#lgNomeBox").style.display = primeiro ? "block" : "none";
+  $("#loginSub").textContent = primeiro ? "Primeiro acesso do gestor · defina sua senha (mínimo de 8 caracteres)" : "Acesso restrito · informe seu número de polícia e senha";
+  $("#lgBtn").textContent = primeiro ? "Cadastrar gestor e entrar" : "Entrar";
+  if (primeiro) { $("#lgNum").value = GESTOR_INICIAL.num; $("#lgNum").readOnly = true; $("#lgNome").value = GESTOR_INICIAL.nome; $("#lgSenha").autocomplete = "new-password"; }
+  else { $("#lgNum").readOnly = false; $("#lgSenha").autocomplete = "current-password"; }
+  $("#lgSenha").value = $("#lgConf").value = ""; msgLogin("");
+  (primeiro ? $("#lgSenha") : $("#lgNum")).focus();
+}
+$("#formLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!window.crypto || !crypto.subtle) { msgLogin("Este navegador não oferece a criptografia necessária. Abra a página por https."); return; }
+  const num = $("#lgNum").value.trim(), senha = $("#lgSenha").value, us = lerU();
+  if (!us.length) {
+    if (!senhaOk(senha)) return msgLogin("A senha deve ter ao menos 8 caracteres.");
+    if (senha !== $("#lgConf").value) return msgLogin("As senhas não conferem.");
+    const r = await novoRegistro(GESTOR_INICIAL.num, GESTOR_INICIAL.nome, "Gestor", senha);
+    if (!gravaU([r])) return msgLogin("Não foi possível gravar o cadastro neste navegador.");
+    return abrirSessao(r);
+  }
+  let tent = { n: 0, ate: 0 }; try { tent = JSON.parse(localStorage.getItem(KT) || "null") || tent; } catch (e) { }
+  if (tent.ate > Date.now()) return msgLogin(`Muitas tentativas. Aguarde ${Math.ceil((tent.ate - Date.now()) / 1000)} s.`);
+  const u = us.find(x => x.num === num);
+  const ok = u && (await hashSenha(senha, ub64(u.salt))) === u.hash;
+  if (!ok) {
+    tent.n++; if (tent.n >= 5) { tent.ate = Date.now() + 60e3; tent.n = 0; }
+    try { localStorage.setItem(KT, JSON.stringify(tent)); } catch (e) { }
+    return msgLogin("Número de polícia ou senha inválidos.");
+  }
+  try { localStorage.removeItem(KT); } catch (e) { }
+  abrirSessao(u);
+});
+$("#btnSair").onclick = () => { try { sessionStorage.removeItem(KS); } catch (e) { } SESSAO = null; location.hash = ""; location.reload(); };
+
+/* ---- página de usuários (gestor) ---- */
+let confirmaRem = null;
+function renderUsuarios() {
+  if (!SESSAO || SESSAO.perfil !== "Gestor") return;
+  const us = lerU();
+  $("#usLista").innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Número de polícia</th><th>Identificação</th><th>Perfil</th><th>Cadastro</th><th></th></tr></thead><tbody>${us.map(u => `<tr><td>${esc(u.num)}</td><td>${esc(u.nome)}</td><td>${esc(u.perfil)}</td><td>${fmtData(new Date(u.criado))}</td><td>${u.num === SESSAO.num ? `<span style="color:var(--suave)">usuário atual</span>` : `<button class="btn peq perigo" data-rem="${esc(u.num)}">${confirmaRem === u.num ? "Confirmar remoção" : "Remover"}</button>`}</td></tr>`).join("")}</tbody></table></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rem]"); if (!b) return;
+  const n = b.dataset.rem;
+  if (confirmaRem !== n) { confirmaRem = n; renderUsuarios(); return; }
+  gravaU(lerU().filter(u => u.num !== n)); confirmaRem = null; renderUsuarios();
+  const m = $("#usMsg"); m.textContent = "Usuário removido."; m.className = "msg ok";
+});
+$("#formUs").addEventListener("submit", async e => {
+  e.preventDefault(); const m = $("#usMsg"); m.className = "msg";
+  const num = $("#usNum").value.trim(), nome = $("#usNome").value.trim(), perfil = $("#usPerfil").value, senha = $("#usSenha").value;
+  if (!SESSAO || SESSAO.perfil !== "Gestor") { m.textContent = "Apenas o gestor pode cadastrar."; return; }
+  if (!numOk(num)) { m.textContent = "Informe o número de polícia com 6 a 8 dígitos."; return; }
+  if (nome.length < 5) { m.textContent = "Informe a identificação (posto e nome)."; return; }
+  if (!senhaOk(senha)) { m.textContent = "A senha provisória deve ter ao menos 8 caracteres."; return; }
+  const us = lerU(), i = us.findIndex(u => u.num === num), r = await novoRegistro(num, nome, perfil, senha);
+  if (i >= 0) { if (num === SESSAO.num && perfil !== "Gestor") { m.textContent = "O gestor atual não pode rebaixar o próprio perfil."; return; } r.criado = us[i].criado; us[i] = r; } else us.push(r);
+  if (!gravaU(us)) { m.textContent = "Não foi possível gravar neste navegador."; return; }
+  m.textContent = i >= 0 ? "Cadastro atualizado e senha redefinida." : "Usuário cadastrado."; m.className = "msg ok";
+  $("#usSenha").value = ""; renderUsuarios();
+});
+$("#usExp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(lerU(), null, 1)], { type: "application/json" })); a.download = "sasvet-usuarios.json"; a.click(); };
+$("#usImp").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return; const m = $("#usMsg");
+  try {
+    const novos = JSON.parse(await f.text()); if (!Array.isArray(novos) || !novos.every(u => numOk(u.num) && u.salt && u.hash && u.nome && u.perfil)) throw 0;
+    const us = lerU(); novos.forEach(n => { const i = us.findIndex(u => u.num === n.num); if (i >= 0) us[i] = n; else us.push(n); });
+    gravaU(us); renderUsuarios(); m.textContent = "Cadastro importado."; m.className = "msg ok";
+  } catch (err) { m.textContent = "Arquivo de cadastro inválido."; m.className = "msg"; }
+  e.target.value = "";
+});
+
+/* ---- início ---- */
+const s0 = sessaoAtual();
+if (s0) { const u = lerU().find(x => x.num === s0.num); abrirSessao(u); } else telaLogin();
+
 </script>
 </body>
 </html>
