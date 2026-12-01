@@ -445,6 +445,7 @@ html[data-tema="claro"] .sem.ok{color:#0c8a55} html[data-tema="claro"] .sem.parc
       <label style="flex:2">Cão<select id="f-cao"></select></label>
       <button class="btn ouro" id="btnIrImprimir"><span class="ico"></span> Ficha para impressão / PDF ›</button>
     </div></div>
+    <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" id="f-id" style="padding:14px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"></div></div>
     <div class="grade g6" id="f-cards1"></div>
     <div class="grade g6" id="f-cards2"></div>
     <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" style="padding:16px 18px"><h3>Situação e próxima dose de cada medida</h3><div class="corpo" id="f-med"></div></div></div>
@@ -650,13 +651,15 @@ function preencherCanis() {
   D.canis.forEach(c => {
     const q = D.quest.find(x => x["Canil"] === c["Canil"]);
     c["Fonte dos cães"] = c["Cães ativos"] > 0 ? "Cadastro individual" : "—";
+    const decl = num(c["Cães em carga (declarado)"]);
+    if (!(c["Cães ativos"] > 0) && decl > 0) { c["Cães ativos"] = decl; c["Fonte dos cães"] = "Formulário do canil"; }
     if (!q) return;
     if (!(c["Cães ativos"] > 0) && q["Cães em carga"] > 0) { c["Cães ativos"] = q["Cães em carga"]; c["Fonte dos cães"] = "Questionário"; }
     const r = q["Referência formalizada"], f = q["Fluxo de urgência"], k = q["Kit de primeiros socorros"], t = q["Transporte do cão"];
     if (vazio(c["Referência e contrarreferência"]) && r !== "Sem resposta") c["Referência e contrarreferência"] = r === "Não" ? "Não" : "Sim";
     if (vazio(c["Atendimento 24 horas"]) && r !== "Sem resposta") c["Atendimento 24 horas"] = r === "24 horas" ? "Sim" : "Não";
     if (vazio(c["POP de urgência"]) && f !== "Sem resposta") c["POP de urgência"] = f === "Escrito" ? "Sim" : f === "Só verbal" ? "Só verbal" : "Não";
-    if (vazio(c["Kit de primeiros socorros"]) && k !== "Sem resposta") c["Kit de primeiros socorros"] = k === "Completo" ? "Sim" : k === "Não tem" ? "Não" : "Incompleto";
+    if (vazio(c["Kit de primeiros socorros"]) && k !== "Sem resposta") c["Kit de primeiros socorros"] = k === "Completo" ? "Sim" : k === "Não tem" ? "Não" : "Incompleto ou vencido";
     if (vazio(c["Viatura adaptada"]) && t !== "Sem resposta") c["Viatura adaptada"] = t === "Viatura adaptada" ? "Sim" : "Não";
   });
 }
@@ -1044,6 +1047,7 @@ function renderFicha() {
   const f = dadosFicha();
   if (!f) { $("#f-cards1").innerHTML = ""; $("#f-cards2").innerHTML = `<div class="vazio">Sem cão selecionado.</div>`; return; }
   const { c, pend, ag, hist } = f;
+  $("#f-id").innerHTML = `${fotoDe(c, 130)}<div><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)">Cão</div><div style="font-size:24px;font-weight:700">${esc(c["Nome"] || c["Cão"])}</div><div style="color:var(--suave);margin-top:4px">Microchip ${esc(c["Microchip"] || "—")} · ${esc(c["Canil"])}</div></div>`;
   $("#f-cards1").innerHTML = infoFicha(c).map(([r, v], i) => textoCard(r, v, i, v === "Sem avaliação")).join("");
   $("#f-cards2").innerHTML = progFicha(c).map(([r, v], i) => pillCard(r, v, { i: i + 6, tratamento: r === "Em tratamento" })).join("");
   $("#f-med").innerHTML = tabMedidas(c);
@@ -1058,7 +1062,7 @@ function renderImpressao() {
   const { c, pend, ag, hist } = f;
   const tb = (cols, rows) => `<table><thead><tr>${cols.map(x => `<th>${x.n || x.k}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(x => { const v = r[x.k]; return x.k === "Medida" ? `<td>${esc(nm(v))}</td>` : v instanceof Date ? `<td>${fmtData(v)}</td>` : x.tag ? `<td>${tag(v)}</td>` : typeof v === "number" ? `<td class="n">${x.moeda ? fmtBRL(v) : fmtInt(v)}</td>` : `<td>${esc(v)}</td>`; }).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}">Sem registros.</td></tr>`}</tbody></table>`;
   el.innerHTML = `<div class="cab"><img src="${LOGO_PMMG}" alt="Escudo da PMMG"><img src="${LOGO_ROCCA}" alt="Escudo da ROCCA"><div style="flex:1"><h3>SAS VET · FICHA SANITÁRIA INDIVIDUAL DO CÃO</h3><p>Polícia Militar de Minas Gerais · Serviço de Assistência à Saúde dos Semoventes Caninos</p></div><div style="text-align:right;font-size:12px"><b>Emitida em</b><br>${fmtData(HOJE)}${SESSAO ? `<br><span style="font-size:10px;color:#555">por ${esc(SESSAO.nome)}</span>` : ""}</div></div>
-    <div class="bloco"><div class="pares" style="grid-template-columns:1.1fr .8fr 1.6fr"><div class="par"><small>Cão</small><b style="font-size:20px">${esc(c["Cão"])}</b></div><div class="par"><small>Microchip</small><b>${esc(c["Microchip"] || "—")}</b></div><div class="par"><small>Canil</small><b>${esc(c["Canil"])}</b></div></div></div>
+    <div class="bloco" style="display:flex;gap:14px;align-items:center">${fotoDe(c, 96)}<div class="pares" style="grid-template-columns:1.1fr .8fr 1.6fr;flex:1"><div class="par"><small>Cão</small><b style="font-size:20px">${esc(c["Cão"])}</b></div><div class="par"><small>Microchip</small><b>${esc(c["Microchip"] || "—")}</b></div><div class="par"><small>Canil</small><b>${esc(c["Canil"])}</b></div></div></div>
     <div class="bloco"><div class="pares">${infoFicha(c).map(([r, v]) => `<div class="par"><small>${r}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
     <div class="bloco"><div class="pares">${progFicha(c).map(([r, v]) => `<div class="par"><small>${r}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
     <div class="bloco"><h4>Situação e próxima dose de cada medida</h4>${tabMedidasV(c)}</div>
@@ -1066,6 +1070,25 @@ function renderImpressao() {
       <div class="bloco"><h4>Próximas ações</h4>${tb([{ k: "Medida" }, { k: "Próxima data" }, { k: "Dias até a data", n: "Dias" }, { k: "Situação da ação", n: "Situação", tag: 1 }], ag.sort((a, b) => a["Próxima data"] - b["Próxima data"]))}</div>
       <div class="bloco"><h4>Histórico de registros</h4>${tb([{ k: "Data" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Situação" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], hist.slice().sort((a, b) => b["Data"] - a["Data"]).slice(0, 12))}</div></div>
     <p class="rod">Documento gerado a partir do painel SAS VET. Prazos calculados na data de emissão; as medidas dependem do cadastro na planilha.</p>`;
+}
+
+/* ---- foto do cão: a miniatura é pedida ao serviço de acesso, que só atende cães cadastrados ---- */
+const FOTOS = {};
+const PATA = '<svg viewBox="0 0 24 24" fill="currentColor" width="46" height="46"><ellipse cx="5.5" cy="10" rx="2" ry="2.8"/><ellipse cx="9.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2" ry="2.8"/><path d="M12 11c3 0 6 3.2 6 6 0 2-1.6 3-3.2 3-1 0-1.8-.5-2.8-.5s-1.8.5-2.8.5C7.6 20 6 19 6 17c0-2.8 3-6 6-6z"/></svg>';
+function fotoDe(c, tam) {
+  const id = c && c["Foto (id)"], est = `width:${tam}px;height:${tam}px;border-radius:14px;object-fit:cover;border:1px solid var(--borda,#c9b98a)`;
+  const vazio = txt => `<div style="${est};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--suave,#777);font-size:11px;text-align:center;background:rgba(0,0,0,.04)">${PATA}${txt}</div>`;
+  if (!id) return vazio("Sem foto");
+  const f = FOTOS[id];
+  if (f && f.src) return `<img src="${f.src}" alt="Foto de ${esc(c["Nome"] || c["Cão"])}" style="${est}">`;
+  if (f && f.erro) return vazio("Foto indisponível");
+  if (!f) {
+    FOTOS[id] = { carregando: true };
+    api("foto", { id }).then(r => { FOTOS[id] = r && r.ok ? { src: `data:${r.mime};base64,${r.b64}` } : { erro: true }; })
+      .catch(() => { FOTOS[id] = { erro: true }; })
+      .finally(() => { const a = document.querySelector(".pagina.ativa")?.id; if (a === "pg-ficha") renderFicha(); else if (a === "pg-impressao") renderImpressao(); });
+  }
+  return vazio("Carregando…");
 }
 
 /* ================= navegação ================= */
