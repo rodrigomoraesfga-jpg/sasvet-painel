@@ -175,6 +175,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 html[data-tema="claro"] .tag.Vencida,html[data-tema="claro"] .tag.Vencido{color:#c4222f}
 html[data-tema="claro"] .tag.Avencer{color:#a0620a} html[data-tema="claro"] .tag.Prazo,html[data-tema="claro"] .tag.Vigente,html[data-tema="claro"] .tag.Emdia{color:#0c8a55}
 .vazio{color:var(--suave);padding:22px;text-align:center;font-size:13px}
+.btn-atu{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--ouro,#9B8A5C);color:var(--ouro,#9B8A5C);font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap}
+.btn-atu:hover{background:var(--ouro,#9B8A5C);color:#fff}
+@media print{.btn-atu{display:none}}
 
 /* menu */
 .menu-hero{text-align:center;padding:30px 10px 20px}
@@ -445,7 +448,7 @@ html[data-tema="claro"] .sem.ok{color:#0c8a55} html[data-tema="claro"] .sem.parc
       <label style="flex:2">Cão<select id="f-cao"></select></label>
       <button class="btn ouro" id="btnIrImprimir"><span class="ico"></span> Ficha para impressão / PDF ›</button>
     </div></div>
-    <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" id="f-id" style="padding:14px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"></div></div>
+    <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" id="f-id" style="padding:14px 18px;display:flex;flex-direction:row;gap:18px;align-items:center;flex-wrap:wrap"></div></div>
     <div class="grade g6" id="f-cards1"></div>
     <div class="grade g6" id="f-cards2"></div>
     <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" style="padding:16px 18px"><h3>Situação e próxima dose de cada medida</h3><div class="corpo" id="f-med"></div></div></div>
@@ -842,12 +845,14 @@ function linhaGrafico(pares, o = {}) {
 const classe = s => String(s || "").normalize("NFD").replace(/[̀-ͯ\s]/g, "").replace(/[^A-Za-z]/g, "");
 function tag(s) { if (!s) return ""; const k = classe(s); const m = /^Vence/.test(s) ? "Avencer" : /^Vigente|^Noprazo/.test(s) ? "Vigente" : k === "Pendente" ? "Pend" : k; return `<span class="tag ${m}">${esc(s)}</span>`; }
 let ordemTab = {};
+const LINK_OK = /^https:\/\/docs\.google\.com\/forms\//;
+function botaoAtu(url, rot) { return url && LINK_OK.test(url) ? `<a class="btn-atu" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Abre o formulário já preenchido com os dados atuais. Corrija ou complete e envie.">${rot || "Atualizar"}</a>` : ""; }
 function tabela(id, cols, rows, o = {}) {
   const st = ordemTab[id] || o.ordem || null;
   let dados = rows.slice();
   if (st) { const [c, dir] = st; dados.sort((a, b) => { const x = a[c], y = b[c]; if (x == null || x === "") return 1; if (y == null || y === "") return -1; const r = (x instanceof Date ? x - y : typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pt-BR", { numeric: true })); return dir * r; }); }
   const lim = o.limite || 300;
-  const cel = (r, c) => { const v = r[c.k]; if (c.tag) return `<td>${tag(v)}</td>`; if (c.k === "Medida") return `<td>${esc(nm(v))}</td>`; if (v instanceof Date) return `<td>${fmtData(v)}</td>`; if (typeof v === "number") return `<td class="n${c.dias && v < 0 ? " neg" : ""}">${c.moeda ? fmtBRL(v) : fmtDec(v, Number.isInteger(v) ? 0 : 2)}</td>`; return `<td>${esc(v)}</td>`; };
+  const cel = (r, c) => { const v = r[c.k]; if (c.link) return `<td>${botaoAtu(v) || "—"}</td>`; if (c.tag) return `<td>${tag(v)}</td>`; if (c.k === "Medida") return `<td>${esc(nm(v))}</td>`; if (v instanceof Date) return `<td>${fmtData(v)}</td>`; if (typeof v === "number") return `<td class="n${c.dias && v < 0 ? " neg" : ""}">${c.moeda ? fmtBRL(v) : fmtDec(v, Number.isInteger(v) ? 0 : 2)}</td>`; return `<td>${esc(v)}</td>`; };
   const html = `<div class="tab-wrap"><table><thead><tr>${cols.map(c => `<th data-t="${id}" data-c="${esc(c.k)}">${esc(c.n || c.k)}${st && st[0] === c.k ? (st[1] > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
     <tbody>${dados.slice(0, lim).map((r, i) => `<tr style="animation-delay:${Math.min(i, 25) * 18}ms">${cols.map(c => cel(r, c)).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}" class="vazio">Nenhum registro.</td></tr>`}</tbody></table></div>
     ${dados.length > lim ? `<div class="vazio">Mostrando ${lim} de ${dados.length} registros.</div>` : ""}`;
@@ -924,7 +929,7 @@ function renderCanis() {
   $("#c-g2").innerHTML = barras(contar(filtrado(PG, "Situação geral dos instrumentos").canis, "Situação geral dos instrumentos").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["canis", "Situação geral dos instrumentos"] });
   $("#c-g3").innerHTML = colunasDuplas(filtrado(PG, "RPM").canis, { pg: PG, cf: ["canis", "RPM"] });
   const linhas = canis.map(r => Object.assign({}, r, { "Dias convênio": diasTerm(r, "Convênio"), "Dias contrato": diasTerm(r, "Contrato") }));
-  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "POP de urgência", n: "POP urgência" }, { k: "Kit de primeiros socorros", n: "Kit" }, { k: "Viatura adaptada", n: "Viatura" }, { k: "Cães ativos", n: "Cães" }, { k: "Fonte dos cães", n: "Fonte dos cães" }], linhas, { ordem: ["Canil", 1] });
+  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "POP de urgência", n: "POP urgência" }, { k: "Kit de primeiros socorros", n: "Kit" }, { k: "Viatura adaptada", n: "Viatura" }, { k: "Cães ativos", n: "Cães" }, { k: "Fonte dos cães", n: "Fonte dos cães" }, { k: "Link de atualização", n: "Cadastro", link: 1 }], linhas, { ordem: ["Canil", 1] });
   animar($("#pg-canis"));
 }
 function renderEventos() {
@@ -1047,7 +1052,7 @@ function renderFicha() {
   const f = dadosFicha();
   if (!f) { $("#f-cards1").innerHTML = ""; $("#f-cards2").innerHTML = `<div class="vazio">Sem cão selecionado.</div>`; return; }
   const { c, pend, ag, hist } = f;
-  $("#f-id").innerHTML = `${fotoDe(c, 130)}<div><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)">Cão</div><div style="font-size:24px;font-weight:700">${esc(c["Nome"] || c["Cão"])}</div><div style="color:var(--suave);margin-top:4px">Microchip ${esc(c["Microchip"] || "—")} · ${esc(c["Canil"])}</div></div>`;
+  $("#f-id").innerHTML = `${fotoDe(c, 130)}<div><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)">Cão</div><div style="font-size:24px;font-weight:700">${esc(c["Nome"] || c["Cão"])}</div><div style="color:var(--suave);margin-top:4px">Microchip ${esc(c["Microchip"] || "—")} · ${esc(c["Canil"])}</div></div><div style="margin-left:auto">${botaoAtu(c["Link de atualização"], "Atualizar cadastro")}</div>`;
   $("#f-cards1").innerHTML = infoFicha(c).map(([r, v], i) => textoCard(r, v, i, v === "Sem avaliação")).join("");
   $("#f-cards2").innerHTML = progFicha(c).map(([r, v], i) => pillCard(r, v, { i: i + 6, tratamento: r === "Em tratamento" })).join("");
   $("#f-med").innerHTML = tabMedidas(c);
