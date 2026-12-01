@@ -89,8 +89,9 @@ html[data-tema="claro"] .led::after{opacity:.35}
 .g-can{grid-template-columns:.9fr 1fr 1.4fr}
 .g-eve{grid-template-columns:1.7fr 1fr .9fr}
 .g-fic{grid-template-columns:1fr 1.3fr 1fr}
-@media(max-width:1100px){.g6,.g5{grid-template-columns:repeat(3,1fr)}.g-vis,.g-pen,.g-can,.g-eve,.g-fic,.g4{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.g6,.g5,.g4,.g3,.g2,.g-vis,.g-pen,.g-can,.g-eve,.g-fic{grid-template-columns:1fr}}
+.g-pro{grid-template-columns:1fr 1.3fr}
+@media(max-width:1100px){.g6,.g5{grid-template-columns:repeat(3,1fr)}.g-vis,.g-pen,.g-can,.g-eve,.g-fic,.g-pro,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.g6,.g5,.g4,.g3,.g2,.g-vis,.g-pen,.g-can,.g-eve,.g-fic,.g-pro{grid-template-columns:1fr}}
 
 /* filtros */
 .filtros{margin-bottom:16px}
@@ -305,6 +306,15 @@ html[data-tema="claro"] .sel .nome,html[data-tema="claro"] .rosca li.sel{color:#
 .semanim,.semanim *{transition:none!important;animation:none!important}
 .semanim .linhag path.l{stroke-dashoffset:0}
 .semanim .linhag path.a{opacity:1}
+
+/* ---- diagnóstico (questionário) ---- */
+.sem{text-align:center;font-weight:700;font-size:15px}
+.sem.ok{color:var(--verde)} .sem.parc{color:var(--ambar)} .sem.no{color:var(--verm)} .sem.nd{color:var(--suave)}
+html[data-tema="claro"] .sem.ok{color:#0c8a55} html[data-tema="claro"] .sem.parc{color:#a0620a} html[data-tema="claro"] .sem.no{color:#c4222f}
+.sec-tit{margin:22px 4px 12px}
+.sec-tit h2{font-size:20px}
+.sec-tit p{color:var(--suave);font-size:13px;margin-top:3px}
+.leg i.q{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -397,6 +407,33 @@ html[data-tema="claro"] .sel .nome,html[data-tema="claro"] .rosca li.sel{color:#
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Tipos de registro</h3><div class="corpo" id="e-g3"></div></div></div>
     </div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Últimos registros</h3><div class="corpo" id="e-tab"></div></div></div>
+  </section>
+
+  <!-- DIAGNÓSTICO -->
+  <section class="pagina" id="pg-diag">
+    <div class="titulo-pg"><h2>Diagnóstico dos canis · questionário</h2><p>Respostas das unidades ao questionário do diagnóstico, com uma linha por unidade (a resposta mais recente). São dados declarados pelas unidades; serão complementados pelo cadastro individual dos cães. Clique nas barras para filtrar a aba.</p></div>
+    <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="diag"></div></div>
+    <div class="grade g6" id="d-cards1"></div>
+    <div class="grade g6" id="d-cards2"></div>
+    <div class="sec-tit"><h2>Prontidão para urgência</h2><p>Seis condições para atender um cão em urgência. Atende, parcial, não atende e sem resposta, por unidade.</p></div>
+    <div class="grade g-pro">
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Condições de prontidão</h3><div class="corpo" id="d-g1"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Prontidão por unidade (menos preparadas primeiro)</h3><div class="corpo" id="d-tab"></div></div></div>
+    </div>
+    <div class="sec-tit"><h2>Perfil dos cães</h2><p>Soma das unidades filtradas. Cães em carga declarados no momento da resposta.</p></div>
+    <div class="grade g4">
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Função</h3><div class="corpo" id="d-g2"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Raça</h3><div class="corpo" id="d-g3"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Faixa etária</h3><div class="corpo" id="d-g4"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Sexo e castração</h3><div class="corpo" id="d-g5"></div></div></div>
+    </div>
+    <div class="sec-tit"><h2>Saúde declarada</h2><p>Afecções, afastamentos e desfechos informados pelas unidades no período do questionário.</p></div>
+    <div class="grade g4">
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Eventos por grupo de afecção</h3><div class="corpo" id="d-g6"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Dias de afastamento por grupo</h3><div class="corpo" id="d-g7"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Desfechos</h3><div class="corpo" id="d-g8"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Quem custeia o atendimento</h3><div class="corpo" id="d-g9"></div></div></div>
+    </div>
   </section>
 
   <!-- FICHA -->
@@ -512,7 +549,7 @@ function reconhece(linhas) {
 }
 
 /* ================= dados ================= */
-let D = { caes: [], canis: [], pend: [], eventos: [] };
+let D = { caes: [], canis: [], pend: [], eventos: [], quest: [] };
 let carregou = false;
 function definirEstado(cls, txt) { const e = $("#estado"); e.className = cls; $("#estadoTxt").textContent = txt; }
 async function carregar() {
@@ -523,7 +560,8 @@ async function carregar() {
       if (r.erro === "sessao" || r.erro === "trocar_senha") return encerrar("Sua sessão expirou. Entre novamente.");
       throw new Error("o servidor recusou a leitura (" + r.erro + ")");
     }
-    Object.keys(D).forEach(n => D[n] = paraObjetos(r.dados[n] || []));
+    ["caes", "canis", "pend", "eventos"].forEach(n => D[n] = paraObjetos(r.dados[n] || []));
+    D.quest = lerQuest(r.dados.quest);
     $("#aviso").classList.remove("on");
     posCarga("Dados atualizados em " + new Date(r.em).toLocaleString("pt-BR"));
   } catch (e) {
@@ -543,10 +581,84 @@ async function carregarArquivos(ev) {
 function posCarga(msg) {
   carregou = true; definirEstado("ok", msg);
   for (const c of D.caes) c._ativo = c["Ativo"] === 1;
+  casarQuest(); preencherCanis();
   const rpmDe = new Map(D.canis.map(c => [c["Canil"], c["RPM"]]));
   [D.caes, D.pend, D.eventos].forEach(a => a.forEach(r => r["RPM"] = rpmDe.get(r["Canil"]) || ""));
   document.querySelectorAll(".pagina").forEach(p => p.classList.remove("semanim"));
   montarFiltros(); montarFicha(); renderTudo();
+}
+
+/* ================= questionário do diagnóstico ================= */
+const cod = h => { const m = /^(\d+(?:\.\d+)*)\s/.exec(String(h || "")); return m ? m[1] : null; };
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const n0 = t => { const v = num(t); return v == null ? 0 : v; };
+function dataHora(t) {
+  const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(String(t || ""));
+  return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : new Date(0);
+}
+const CL = {
+  fluxo: v => /^Sim, escrito/i.test(v) ? "Escrito" : /^Sim, mas só verbal/i.test(v) ? "Só verbal" : /^Não$/i.test(v) ? "Não" : "Sem resposta",
+  ref: v => /24 horas/i.test(v) ? "24 horas" : /hor[aá]rio comercial/i.test(v) ? "Horário comercial" : /^Não$/i.test(v) ? "Não" : "Sem resposta",
+  tempo: v => /Até 30/i.test(v) ? "Até 30 min" : /30 minutos a 1/i.test(v) ? "De 30 min a 1 h" : /1 a 2/i.test(v) ? "De 1 a 2 h" : /Mais de 2/i.test(v) ? "Mais de 2 h" : "Sem resposta",
+  kit: v => /^Sim, completo/i.test(v) ? "Completo" : /^Sim, incompleto/i.test(v) ? "Incompleto ou vencido" : /^Não$/i.test(v) ? "Não tem" : "Sem resposta",
+  trein: v => /^Todos/i.test(v) ? "Todos" : /^Parte/i.test(v) ? "Parte deles" : /^Nenhum/i.test(v) ? "Nenhum" : "Sem resposta",
+  transp: v => /refrigerado/i.test(v) ? "Viatura adaptada" : /Viatura comum/i.test(v) ? "Viatura comum" : /particular do condutor/i.test(v) ? "Veículo particular" : "Sem resposta",
+  rt: v => /^Sim/i.test(v) ? "Sim" : /^Não sei/i.test(v) ? "Não sei" : /^Não/i.test(v) ? "Não" : "Sem resposta",
+  sn: v => /^Sim/i.test(v) ? "Sim" : /^Não$/i.test(v) ? "Não" : "Sem resposta"
+};
+/* lê a planilha de respostas: colunas identificadas pelo número da pergunta; fica a resposta mais recente de cada unidade */
+function lerQuest(linhas) {
+  if (!linhas || linhas.length < 2) return [];
+  const cab = linhas[0].map(h => String(h || ""));
+  const idx = c => cab.findIndex(h => cod(h) === c);
+  const idxs = c => cab.map((h, i) => [h, i]).filter(([h]) => cod(h) === c);
+  const rot = h => { const m = /\[(.*)\]\s*$/.exec(h); return m ? m[1] : h.replace(/^\d+(?:\.\d+)*\s+/, ""); };
+  const i21 = idx("2.1"), por = new Map();
+  linhas.slice(1).forEach(l => {
+    const u = String(l[i21] || "").trim(); if (!u) return;
+    const ts = dataHora(l[0]), at = por.get(norm(u));
+    if (!at || ts >= at.ts) por.set(norm(u), { l, ts, u });
+  });
+  return [...por.values()].map(({ l, ts, u }) => {
+    const g = c => { const i = idx(c); return i < 0 ? "" : String(l[i] ?? "").trim(); };
+    const grupo = (c, exclui) => idxs(c).filter(([h]) => !/^(outras|prefiro|se houve)/i.test(rot(h))).map(([h, i]) => [rot(h), n0(l[i])]);
+    const partes = u.split(" - "), afec = {};
+    idxs("6.2").forEach(([h, i]) => { const [gr, met] = rot(h).split(":").map(s => s.trim()); (afec[gr] = afec[gr] || {})[/eventos/i.test(met) ? "ev" : /dias/i.test(met) ? "dias" : "caes"] = n0(l[i]); });
+    const q = {
+      "Unidade": u, "Canil": u, "Município": (partes[1] || "").split("/")[0].trim(), "RPM": (partes[2] || "").trim(),
+      "Porte do município": /grande porte/i.test(g("2.2")) ? "Grande porte" : "Médio ou pequeno porte",
+      "Fluxo de urgência": CL.fluxo(g("4.4")), "Referência formalizada": CL.ref(g("4.5")), "Tempo até o atendimento": CL.tempo(g("4.6")),
+      "Kit de primeiros socorros": CL.kit(g("4.10")), "Treinamento dos condutores": CL.trein(g("4.9")), "Transporte do cão": CL.transp(g("4.11")),
+      "Responsável técnico": CL.rt(g("4.2")), "Policial já pagou": CL.sn(g("7.14")),
+      "Cães em carga": n0(g("3.1")), "Cães indisponíveis": n0(g("3.8")), "Satisfação": (/^\d/.exec(g("9.1")) || [null])[0] == null ? null : +g("9.1")[0],
+      _ts: ts, _funcoes: grupo("3.2"), _racas: grupo("3.3"), _faixas: grupo("3.4"), _sexo: grupo("3.5"), _desf: grupo("6.5"), _afec: afec, _c43: g("4.3")
+    };
+    q["Pontos de prontidão"] = [q["Fluxo de urgência"] === "Escrito", q["Referência formalizada"] === "24 horas", q["Tempo até o atendimento"] === "Até 30 min", q["Kit de primeiros socorros"] === "Completo", q["Treinamento dos condutores"] === "Todos", q["Transporte do cão"] === "Viatura adaptada"].filter(Boolean).length;
+    return q;
+  });
+}
+/* liga cada unidade que respondeu ao seu canil na base (pelo município) */
+function casarQuest() {
+  D.quest.forEach(q => {
+    const c = D.canis.find(c => norm(String(c["Canil"]).split(" — ")[0]) === norm(q["Município"]));
+    if (c) { q["Canil"] = c["Canil"]; q["RPM"] = c["RPM"] || q["RPM"]; }
+  });
+}
+/* preenche, nos canis, apenas o que a base ainda não informa */
+function preencherCanis() {
+  const vazio = v => v == null || v === "" || /^(não informado|—)$/i.test(String(v).trim());
+  D.canis.forEach(c => {
+    const q = D.quest.find(x => x["Canil"] === c["Canil"]);
+    c["Fonte dos cães"] = c["Cães ativos"] > 0 ? "Cadastro individual" : "—";
+    if (!q) return;
+    if (!(c["Cães ativos"] > 0) && q["Cães em carga"] > 0) { c["Cães ativos"] = q["Cães em carga"]; c["Fonte dos cães"] = "Questionário"; }
+    const r = q["Referência formalizada"], f = q["Fluxo de urgência"], k = q["Kit de primeiros socorros"], t = q["Transporte do cão"];
+    if (vazio(c["Referência e contrarreferência"]) && r !== "Sem resposta") c["Referência e contrarreferência"] = r === "Não" ? "Não" : "Sim";
+    if (vazio(c["Atendimento 24 horas"]) && r !== "Sem resposta") c["Atendimento 24 horas"] = r === "24 horas" ? "Sim" : "Não";
+    if (vazio(c["POP de urgência"]) && f !== "Sem resposta") c["POP de urgência"] = f === "Escrito" ? "Sim" : f === "Só verbal" ? "Só verbal" : "Não";
+    if (vazio(c["Kit de primeiros socorros"]) && k !== "Sem resposta") c["Kit de primeiros socorros"] = k === "Completo" ? "Sim" : k === "Não tem" ? "Não" : "Incompleto";
+    if (vazio(c["Viatura adaptada"]) && t !== "Sem resposta") c["Viatura adaptada"] = t === "Viatura adaptada" ? "Sim" : "Não";
+  });
 }
 
 /* ================= filtros ================= */
@@ -554,7 +666,8 @@ const FILTROS = {
   visao: [["canis", "RPM"], ["canis", "Canil"], ["caes", "Companhia · pelotão"], ["caes", "Função"]],
   pend: [["canis", "RPM"], ["canis", "Canil"], ["pend", "Medida"], ["pend", "Situação"], ["caes", "Companhia · pelotão"]],
   canis: [["canis", "RPM"], ["canis", "Cobertura"], ["canis", "Situação geral dos instrumentos"], ["canis", "Atendimento 24 horas"]],
-  eventos: [["canis", "RPM"], ["canis", "Canil"], ["eventos", "Tipo de registro"], ["eventos", "Quem pagou"], ["eventos", "Instrumento utilizado"]]
+  eventos: [["canis", "RPM"], ["canis", "Canil"], ["eventos", "Tipo de registro"], ["eventos", "Quem pagou"], ["eventos", "Instrumento utilizado"]],
+  diag: [["canis", "RPM"], ["quest", "Porte do município"]]
 };
 const SEL = {}; // SEL[pagina][coluna] = valor escolhido nas listas
 const CF = {};  // CF[pagina] = [[tabela, coluna, valor], ...] = seleção feita clicando nos gráficos (cada aba tem a sua)
@@ -566,6 +679,7 @@ const ymDe = d => d instanceof Date ? d.getFullYear() + "-" + String(d.getMonth(
 const TEMPO = {
   pend: { t: "pend", rot: "Vencimento · de (mês)", rot2: "Vencimento · até (mês)", meses: r => [ymDe(r["Vencimento"])] },
   canis: { t: "canis", rot: "Término do instrumento · de (mês)", rot2: "Término do instrumento · até (mês)", meses: r => [ymDe(r["Convênio — término"]), ymDe(r["Contrato — término"])] },
+  diag: { t: "quest", rot: "Resposta · de (mês)", rot2: "Resposta · até (mês)", meses: r => [ymDe(r._ts)] },
   eventos: { t: "eventos", rot: "Registros · de (mês)", rot2: "Registros · até (mês)", meses: r => [r["Ano-mês"] || ymDe(r["Data"])] }
 };
 function semAnim(pg) { const el = $("#pg-" + pg); if (el) el.classList.add("semanim"); }
@@ -633,8 +747,8 @@ function filtrado(pg, ignora) {
   const aplica = t => D[t].filter(r =>
     (!reduz || !("Canil" in r) || permitidos.has(r["Canil"])) &&
     spec.every(([tt, c]) => tt === "canis" || !f[c] || !(c in r) || r[c] === f[c]) && ok(t, r));
-  const caes = aplica("caes"), pend = aplica("pend"), eventos = aplica("eventos");
-  return { canis, caes, ativos: caes.filter(c => c._ativo), pend, eventos };
+  const caes = aplica("caes"), pend = aplica("pend"), eventos = aplica("eventos"), quest = aplica("quest");
+  return { canis, caes, ativos: caes.filter(c => c._ativo), pend, eventos, quest };
 }
 
 /* ================= componentes ================= */
@@ -705,7 +819,7 @@ function colunasDuplas(canis, o = {}) {
   const h = v => Math.max(v / max * 86, v ? 3 : 0);
   return `<div class="cols dupla">${dados.map(([r, nc, nd], i) => { const tr = o.cf ? [[o.cf[0], o.cf[1], r]] : null;
     return `<div class="c${tr ? " cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)} title="${esc(r)}: ${nc} canis · ${fmtInt(nd)} cães ativos${tr ? " · clique para filtrar" : ""}"><div class="par2"><div class="b"><em>${fmtInt(nc)}</em><i data-h="${h(nc)}" style="transition-delay:${i * 50}ms"></i></div><div class="b s2"><em>${fmtInt(nd)}</em><i data-h="${h(nd)}" style="transition-delay:${i * 50 + 40}ms"></i></div></div><span>${esc(String(r).replace(/ RPM| ª RPM/, ""))}</span></div>`; }).join("")}</div>
-    <div class="leg"><span><b style="background:var(--led1)"></b>Canis</span><span><b style="background:var(--led3)"></b>Cães ativos</span></div>`;
+    <div class="leg"><span><b style="background:var(--led1)"></b>Canis</span><span><b style="background:var(--led3)"></b>Cães ativos</span><span style="flex-basis:100%">Cães dos canis do interior: declarados no questionário, até o cadastro individual.</span></div>`;
 }
 function linhaGrafico(pares, o = {}) {
   if (!pares.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
@@ -807,7 +921,7 @@ function renderCanis() {
   $("#c-g2").innerHTML = barras(contar(filtrado(PG, "Situação geral dos instrumentos").canis, "Situação geral dos instrumentos").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["canis", "Situação geral dos instrumentos"] });
   $("#c-g3").innerHTML = colunasDuplas(filtrado(PG, "RPM").canis, { pg: PG, cf: ["canis", "RPM"] });
   const linhas = canis.map(r => Object.assign({}, r, { "Dias convênio": diasTerm(r, "Convênio"), "Dias contrato": diasTerm(r, "Contrato") }));
-  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "Cães ativos", n: "Cães" }], linhas, { ordem: ["Canil", 1] });
+  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "POP de urgência", n: "POP urgência" }, { k: "Kit de primeiros socorros", n: "Kit" }, { k: "Viatura adaptada", n: "Viatura" }, { k: "Cães ativos", n: "Cães" }, { k: "Fonte dos cães", n: "Fonte dos cães" }], linhas, { ordem: ["Canil", 1] });
   animar($("#pg-canis"));
 }
 function renderEventos() {
@@ -823,6 +937,66 @@ function renderEventos() {
   $("#e-g3").innerHTML = rosca(contar(filtrado(PG, "Tipo de registro").eventos, "Tipo de registro").sort((a, b) => b[1] - a[1]), "registros", { pg: PG, cf: ["eventos", "Tipo de registro"] });
   $("#e-tab").innerHTML = tabela("e-tab", [{ k: "Data" }, { k: "Cão" }, { k: "Canil" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Categoria" }, { k: "Situação" }, { k: "Local do atendimento", n: "Local" }, { k: "Instrumento utilizado", n: "Instrumento" }, { k: "Quem pagou" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], ev, { ordem: ["Data", -1] });
   animar($("#pg-eventos"));
+}
+
+/* ---- diagnóstico (questionário) ---- */
+const CRIT = [
+  { rot: "Fluxo de urgência escrito", campo: "Fluxo de urgência", vals: [["Escrito", "ok"], ["Só verbal", "parc"], ["Não", "no"], ["Sem resposta", "nd"]] },
+  { rot: "Referência veterinária formalizada", campo: "Referência formalizada", vals: [["24 horas", "ok"], ["Horário comercial", "parc"], ["Não", "no"], ["Sem resposta", "nd"]] },
+  { rot: "Tempo até o atendimento", campo: "Tempo até o atendimento", vals: [["Até 30 min", "ok"], ["De 30 min a 1 h", "parc"], ["De 1 a 2 h", "no"], ["Mais de 2 h", "no"], ["Sem resposta", "nd"]] },
+  { rot: "Kit de primeiros socorros", campo: "Kit de primeiros socorros", vals: [["Completo", "ok"], ["Incompleto ou vencido", "parc"], ["Não tem", "no"], ["Sem resposta", "nd"]] },
+  { rot: "Condutores treinados", campo: "Treinamento dos condutores", vals: [["Todos", "ok"], ["Parte deles", "parc"], ["Nenhum", "no"], ["Sem resposta", "nd"]] },
+  { rot: "Transporte do cão", campo: "Transporte do cão", vals: [["Viatura adaptada", "ok"], ["Viatura comum", "parc"], ["Veículo particular", "no"], ["Sem resposta", "nd"]] },
+  { rot: "Responsável técnico veterinário", campo: "Responsável técnico", vals: [["Sim", "ok"], ["Não", "no"], ["Não sei", "nd"], ["Sem resposta", "nd"]], fora: true }
+];
+const COR_C = { ok: "#4be0a0", parc: "#ffb547", no: "#ff5d6c", nd: "#b9b6a8" }, SIMB = { ok: "✔", parc: "±", no: "✕", nd: "–" };
+const NOME_C = { ok: "Atende", parc: "Parcial", no: "Não atende", nd: "Sem resposta" };
+function barrasCrit(rows, o) {
+  if (!rows.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
+  const tot = rows.length;
+  return `<div class="hb">${CRIT.map((c, i) => `<div class="linha"><span class="nome" title="${esc(c.rot)}">${esc(c.rot)}${c.fora ? " *" : ""}</span><span class="trilho alto">${c.vals.map(([v, k]) => {
+    const n = rows.filter(r => r[c.campo] === v).length; if (!n) return ""; const tr = [["quest", c.campo, v]], w = n / tot * 100;
+    return `<i class="${cfEst(o.pg, tr).trim()} cl"${cfAt(o.pg, tr)} data-w="${w}" style="background:${COR_C[k]};box-shadow:0 0 8px ${COR_C[k]};transition-delay:${i * 40}ms" title="${esc(c.rot)} · ${esc(v)}: ${n} de ${tot} (clique para filtrar)">${w >= 7 ? n : ""}</i>`;
+  }).join("")}</span><span class="num">${tot}</span></div>`).join("")}</div>
+    <div class="leg">${Object.keys(NOME_C).map(k => `<span><b style="background:${COR_C[k]}"></b>${NOME_C[k]}</span>`).join("")}<span style="flex-basis:100%">* fora da pontuação. Cada barra soma as unidades que responderam.</span></div>`;
+}
+function somaPares(rows, chave) { const m = new Map(); rows.forEach(r => (r[chave] || []).forEach(([k, v]) => m.set(k, (m.get(k) || 0) + v))); return [...m.entries()].filter(p => p[1] > 0).sort((a, b) => b[1] - a[1]); }
+function paresAfec(rows, met) { const m = new Map(); rows.forEach(r => Object.entries(r._afec || {}).forEach(([g, o]) => m.set(g, (m.get(g) || 0) + (o[met] || 0)))); return [...m.entries()].filter(p => p[1] > 0).sort((a, b) => b[1] - a[1]); }
+function renderDiag() {
+  const PG = "diag", { canis, quest } = filtrado(PG);
+  const n = quest.length, N = Math.max(canis.filter(c => !/central/i.test(c["Canil"])).length, n);
+  const cont = f => quest.filter(f).length;
+  const par = (rot, k, neg) => { const v = k; return [rot, `${v} de ${n}`, n ? v / n : 0, neg === undefined ? (n > 0 && v / n < META) : neg(v)]; };
+  const c1 = [["Unidades que responderam", `${n} de ${N}`, N ? n / N : 0, N > 0 && n / N < META],
+    ["Cães em carga (declarados)", fmtInt(soma(quest, q => q["Cães em carga"])), null, false],
+    par("Fluxo de urgência escrito", cont(q => q["Fluxo de urgência"] === "Escrito")),
+    par("Referência 24 h formalizada", cont(q => q["Referência formalizada"] === "24 horas")),
+    par("Kit completo e dentro da validade", cont(q => q["Kit de primeiros socorros"] === "Completo")),
+    par("Condutores treinados (todos)", cont(q => q["Treinamento dos condutores"] === "Todos"))];
+  $("#d-cards1").innerHTML = c1.map(([r, v, b, neg], i) => cardHTML(r, v, { i, barra: b, neg })).join("");
+  const sat = quest.map(q => q["Satisfação"]).filter(v => v != null), indisp = soma(quest, q => q["Cães indisponíveis"]), pag = cont(q => q["Policial já pagou"] === "Sim");
+  const c2 = [par("Viatura adaptada para o cão", cont(q => q["Transporte do cão"] === "Viatura adaptada")), par("Atendimento em até 30 minutos", cont(q => q["Tempo até o atendimento"] === "Até 30 min")),
+    par("Com responsável técnico veterinário", cont(q => q["Responsável técnico"] === "Sim")),
+    ["Unidades em que policial já pagou do bolso", `${pag} de ${n}`, n ? pag / n : 0, pag > 0], ["Cães indisponíveis agora", fmtInt(indisp), null, indisp > 0],
+    ["Satisfação média (1 a 5)", sat.length ? fmtDec(sat.reduce((s, v) => s + v, 0) / sat.length, 1) : "—", null, false]];
+  $("#d-cards2").innerHTML = c2.map(([r, v, b, neg], i) => cardHTML(r, v, { i: i + 6, barra: b, neg })).join("");
+  $("#d-g1").innerHTML = barrasCrit(filtrado(PG, CRIT.map(c => c.campo)).quest, { pg: PG });
+  // semáforo por unidade (a seleção por clique vale para a tabela)
+  const kind = (c, r) => (c.vals.find(v => v[0] === r[c.campo]) || [0, "nd"])[1];
+  const ord6 = CRIT.filter(c => !c.fora), abrev = ["Fluxo", "Referência", "Tempo", "Kit", "Treino", "Transporte"];
+  const linhas = quest.slice().sort((a, b) => a["Pontos de prontidão"] - b["Pontos de prontidão"] || String(a["Canil"]).localeCompare(String(b["Canil"]), "pt-BR"));
+  $("#d-tab").innerHTML = linhas.length ? `<div class="tab-wrap"><table><thead><tr><th>Unidade</th><th>RPM</th>${abrev.map(a => `<th style="text-align:center">${a}</th>`).join("")}<th>Pontos</th></tr></thead><tbody>${linhas.map(r => `<tr><td>${esc(r["Canil"])}</td><td>${esc(r["RPM"])}</td>${ord6.map(c => { const k = kind(c, r); return `<td class="sem ${k}" title="${esc(c.rot)}: ${esc(r[c.campo])}">${SIMB[k]}<span style="position:absolute;left:-9999px">${NOME_C[k]}</span></td>`; }).join("")}<td class="n${r["Pontos de prontidão"] < 3 ? " neg" : ""}">${r["Pontos de prontidão"]} de 6</td></tr>`).join("")}</tbody></table></div>
+    <div class="leg"><span>✔ atende</span><span>± parcial</span><span>✕ não atende</span><span>– sem resposta</span></div>` : `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
+  $("#d-g2").innerHTML = barras(somaPares(quest, "_funcoes"));
+  $("#d-g3").innerHTML = barras(somaPares(quest, "_racas"));
+  $("#d-g4").innerHTML = barras(somaPares(quest, "_faixas"));
+  $("#d-g5").innerHTML = barras(somaPares(quest, "_sexo"));
+  $("#d-g6").innerHTML = barras(paresAfec(quest, "ev"));
+  $("#d-g7").innerHTML = barras(paresAfec(quest, "dias"));
+  $("#d-g8").innerHTML = barras(somaPares(quest, "_desf"));
+  const CUST = [["Orçamento de unidade superior ou da RPM", /superior|RPM/i], ["Convênio ou parceria", /convênio ou parceria/i], ["Do próprio bolso (condutores)", /próprio bolso/i], ["Orçamento da unidade", /Orçamento da unidade/i], ["Prefeitura ou outro órgão", /prefeitura/i], ["Doações ou associações", /doações/i]];
+  $("#d-g9").innerHTML = barras(CUST.map(([r, re]) => [r, quest.filter(q => re.test(q._c43)).length]).filter(p => p[1] > 0).sort((a, b) => b[1] - a[1]), { fmt: v => `${v} de ${n}` });
+  animar($("#pg-diag"));
 }
 
 /* ---- ficha individual ---- */
@@ -902,10 +1076,11 @@ const ICONES = {
   canis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
   eventos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.3-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.8 0 2.6 5 1.2 5 3.9 0 1-1 1.8-2.6 1.8-1.2 0-2.2-.5-2.6-1.4M12 6.5V8m0 8v1.5"/></svg>',
   ficha: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="5.5" cy="10" rx="2" ry="2.8"/><ellipse cx="9.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2" ry="2.8"/><path d="M12 11c3 0 6 3.2 6 6 0 2-1.6 3-3.2 3-1 0-1.8-.5-2.8-.5s-1.8.5-2.8.5C7.6 20 6 19 6 17c0-2.8 3-6 6-6z"/></svg>',
+  diag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>',
   usuarios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 11l2 2 3-4"/></svg>',
   impressao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>'
 };
-const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
+const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["diag", "Diagnóstico", "Questionário das unidades"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
 function montarNav() {
   const lista = PAGINAS.filter(p => p[0] !== "usuarios" || (SESSAO && SESSAO.perfil === "Gestor"));
   $("#abas").innerHTML = lista.map(([id, nome]) => `<button data-ir="${id}">${ICONES[id]}${nome}</button>`).join("");
@@ -919,7 +1094,7 @@ function ir(id) {
   if (carregou) renderPagina(id);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(b.dataset.ir); });
-function renderPagina(id) { renderChips(id); ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, ficha: renderFicha, impressao: renderImpressao, usuarios: renderUsuarios })[id]?.(); }
+function renderPagina(id) { renderChips(id); ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, diag: renderDiag, ficha: renderFicha, impressao: renderImpressao, usuarios: renderUsuarios })[id]?.(); }
 function renderTudo() { const a = document.querySelector(".pagina.ativa"); if (a) renderPagina(a.id.replace("pg-", "")); }
 document.querySelectorAll("#btnIrImprimir .ico,#btnImprimir .ico").forEach(e => e.innerHTML = ICONES.impressao);
 $("#btnAtualizar").onclick = carregar;
