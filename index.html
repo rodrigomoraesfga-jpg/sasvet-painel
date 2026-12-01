@@ -272,6 +272,39 @@ input[readonly]{opacity:.75}
   *{transition:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.led::before,.led::after{animation:none!important}}
+
+/* ---- interação, destaque em vermelho, rótulos ---- */
+.card .val.neg{background:none;-webkit-text-fill-color:var(--verm);color:var(--verm)}
+html[data-tema="claro"] .card .val.neg{-webkit-text-fill-color:#c4222f;color:#c4222f}
+td.neg{color:var(--verm);font-weight:700}
+html[data-tema="claro"] td.neg{color:#c4222f}
+.cl{cursor:pointer}
+.dim{opacity:.33;transition:opacity .2s}
+.sel .nome,.rosca li.sel{color:var(--ouro2);font-weight:700}
+html[data-tema="claro"] .sel .nome,html[data-tema="claro"] .rosca li.sel{color:#7a5a08}
+.hb .linha.cl:hover .nome,.rosca li.cl:hover{color:var(--texto)}
+.rosca circle.dim{opacity:.25}
+.rosca circle.sel{stroke-width:20}
+.hb .trilho.alto{height:20px}
+.hb .trilho.alto i{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;font-style:normal;color:#111;overflow:hidden;white-space:nowrap}
+.hb .trilho.alto i.sel{outline:2px solid var(--texto);outline-offset:-2px}
+.cols .c.dim{opacity:.33}
+.cols.dupla .c{min-width:58px}
+.cols .par2{display:flex;align-items:flex-end;justify-content:center;gap:3px;flex:1;width:100%;min-height:0}
+.cols .par2 .b{flex:1;max-width:26px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.cols .par2 .b i{width:100%;max-width:none;border-radius:7px 7px 2px 2px}
+.cols .par2 .b.s2 i{background:var(--led3);box-shadow:0 0 10px var(--led3)}
+.cols .par2 .b em{font-size:10.5px}
+.linhag circle.dim{opacity:.35}
+.linhag circle.sel{r:7}
+.linhag .vn{fill:var(--texto);font-size:10.5px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.chips:empty{display:none}
+.chip{cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(217,167,58,.18);border:1px solid var(--ouro);color:var(--texto)}
+.chip:hover{box-shadow:0 0 12px rgba(217,167,58,.5)}
+.semanim,.semanim *{transition:none!important;animation:none!important}
+.semanim .linhag path.l{stroke-dashoffset:0}
+.semanim .linhag path.a{opacity:1}
 </style>
 </head>
 <body>
@@ -315,20 +348,20 @@ input[readonly]{opacity:.75}
 
   <!-- VISÃO GERAL -->
   <section class="pagina" id="pg-visao">
-    <div class="titulo-pg"><h2>Visão geral da saúde dos cães</h2><p>Indicadores P1 a P5 e qualidade do cadastro, com filtros por RPM, canil, companhia e função.</p></div>
+    <div class="titulo-pg"><h2>Visão geral da saúde dos cães</h2><p>Vacinação, vermifugação, ectoparasitas, avaliação periódica e rastreio de vetores, com a qualidade do cadastro. Em vermelho, o que precisa de ajuste (indicadores abaixo de 80% e pendências). Clique nas barras e fatias para filtrar a aba.</p></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="visao"></div></div>
     <div class="grade g6" id="v-cards1"></div>
     <div class="grade g6" id="v-cards2"></div>
     <div class="grade g-vis">
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Indicadores por companhia · pelotão</h3><div class="corpo" id="v-g1"></div></div></div>
-      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Situação da V10</h3><div class="corpo" id="v-g2"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Situação da vacina polivalente</h3><div class="corpo" id="v-g2"></div></div></div>
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Cães ativos por canil</h3><div class="corpo" id="v-g3"></div></div></div>
     </div>
   </section>
 
   <!-- PENDÊNCIAS -->
   <section class="pagina" id="pg-pend">
-    <div class="titulo-pg"><h2>Pendências sanitárias</h2><p>Medidas vencidas, a vencer em até 30 dias e sem registro.</p></div>
+    <div class="titulo-pg"><h2>Pendências sanitárias</h2><p>Medidas vencidas, a vencer em até 30 dias e sem registro. Clique nas barras para filtrar a aba.</p></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="pend"></div></div>
     <div class="grade g5" id="p-cards"></div>
     <div class="grade g-pen">
@@ -341,21 +374,21 @@ input[readonly]{opacity:.75}
 
   <!-- CANIS -->
   <section class="pagina" id="pg-canis">
-    <div class="titulo-pg"><h2>Canis e instrumentos de atendimento externo</h2><p>Convênios, contratos, prazos de vigência e estrutura de urgência por canil.</p></div>
+    <div class="titulo-pg"><h2>Canis e instrumentos de atendimento externo</h2><p>Convênios, contratos, prazos de vigência e estrutura de urgência por canil. Clique nas barras e fatias para filtrar a aba.</p></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="canis"></div></div>
     <div class="grade g6" id="c-cards1"></div>
     <div class="grade g4" id="c-cards2"></div>
     <div class="grade g-can">
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Cobertura</h3><div class="corpo" id="c-g1"></div></div></div>
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Situação dos instrumentos</h3><div class="corpo" id="c-g2"></div></div></div>
-      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Canis por RPM</h3><div class="corpo" id="c-g3"></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Canis e cães ativos por RPM</h3><div class="corpo" id="c-g3"></div></div></div>
     </div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Canis e instrumentos</h3><div class="corpo" id="c-tab"></div></div></div>
   </section>
 
   <!-- EVENTOS -->
   <section class="pagina" id="pg-eventos">
-    <div class="titulo-pg"><h2>Eventos, atendimentos e custos</h2><p>Ocorrências clínicas, tratamentos, tempo até o primeiro atendimento e despesas.</p></div>
+    <div class="titulo-pg"><h2>Eventos, atendimentos e custos</h2><p>Ocorrências clínicas, tratamentos, tempo até o primeiro atendimento e despesas. Clique nas barras, fatias e pontos para filtrar a aba.</p></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="eventos"></div></div>
     <div class="grade g6" id="e-cards"></div>
     <div class="grade g-eve">
@@ -370,6 +403,7 @@ input[readonly]{opacity:.75}
   <section class="pagina" id="pg-ficha">
     <div class="titulo-pg"><h2>Acompanhamento individual do cão</h2><p>Escolha o canil e o cão. Os blocos mostram a situação, as próximas ações e o histórico do cão selecionado.</p></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px;align-items:end">
+      <label>RPM<select id="f-rpm"></select></label>
       <label>Canil<select id="f-canil"></select></label>
       <label style="flex:2">Cão<select id="f-cao"></select></label>
       <button class="btn ouro" id="btnIrImprimir"><span class="ico"></span> Ficha para impressão / PDF ›</button>
@@ -509,44 +543,96 @@ async function carregarArquivos(ev) {
 function posCarga(msg) {
   carregou = true; definirEstado("ok", msg);
   for (const c of D.caes) c._ativo = c["Ativo"] === 1;
+  const rpmDe = new Map(D.canis.map(c => [c["Canil"], c["RPM"]]));
+  [D.caes, D.pend, D.eventos].forEach(a => a.forEach(r => r["RPM"] = rpmDe.get(r["Canil"]) || ""));
+  document.querySelectorAll(".pagina").forEach(p => p.classList.remove("semanim"));
   montarFiltros(); montarFicha(); renderTudo();
 }
 
 /* ================= filtros ================= */
 const FILTROS = {
   visao: [["canis", "RPM"], ["canis", "Canil"], ["caes", "Companhia · pelotão"], ["caes", "Função"]],
-  pend: [["canis", "Canil"], ["pend", "Medida"], ["pend", "Situação"], ["caes", "Companhia · pelotão"]],
+  pend: [["canis", "RPM"], ["canis", "Canil"], ["pend", "Medida"], ["pend", "Situação"], ["caes", "Companhia · pelotão"]],
   canis: [["canis", "RPM"], ["canis", "Cobertura"], ["canis", "Situação geral dos instrumentos"], ["canis", "Atendimento 24 horas"]],
-  eventos: [["canis", "Canil"], ["eventos", "Tipo de registro"], ["eventos", "Quem pagou"], ["eventos", "Instrumento utilizado"]]
+  eventos: [["canis", "RPM"], ["canis", "Canil"], ["eventos", "Tipo de registro"], ["eventos", "Quem pagou"], ["eventos", "Instrumento utilizado"]]
 };
-const SEL = {}; // SEL[pagina][coluna] = valor
+const SEL = {}; // SEL[pagina][coluna] = valor escolhido nas listas
+const CF = {};  // CF[pagina] = [[tabela, coluna, valor], ...] = seleção feita clicando nos gráficos (cada aba tem a sua)
+const COMPART = new Set(["Canil", "RPM", "Companhia · pelotão", "Função"]); // colunas que valem para todas as tabelas
+const nm = v => v === "V10" ? "Vacina polivalente" : v;
+const fmtYM = s => { const m = /^(\d{4})-(\d{2})/.exec(s || ""); return m ? m[2] + "/" + m[1] : s; };
+const ymDe = d => d instanceof Date ? d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") : (/^\d{4}-\d{2}/.test(d || "") ? d.slice(0, 7) : null);
+/* filtro de tempo por mês: em cada aba, a data que faz sentido para ela */
+const TEMPO = {
+  pend: { t: "pend", rot: "Vencimento · de (mês)", rot2: "Vencimento · até (mês)", meses: r => [ymDe(r["Vencimento"])] },
+  canis: { t: "canis", rot: "Término do instrumento · de (mês)", rot2: "Término do instrumento · até (mês)", meses: r => [ymDe(r["Convênio — término"]), ymDe(r["Contrato — término"])] },
+  eventos: { t: "eventos", rot: "Registros · de (mês)", rot2: "Registros · até (mês)", meses: r => [r["Ano-mês"] || ymDe(r["Data"])] }
+};
+function semAnim(pg) { const el = $("#pg-" + pg); if (el) el.classList.add("semanim"); }
 function montarFiltros() {
   document.querySelectorAll("[data-filtros]").forEach(box => {
     const pg = box.dataset.filtros; SEL[pg] = SEL[pg] || {};
-    box.innerHTML = FILTROS[pg].map(([t, c]) => {
+    let h = FILTROS[pg].map(([t, c]) => {
       const vals = ord(unicos(D[t], r => r[c]), v => v);
       const atual = SEL[pg][c] ?? "";
-      return `<label>${esc(c)}<select data-pg="${pg}" data-col="${esc(c)}"><option value="">Todos</option>${vals.map(v => `<option${v === atual ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`;
-    }).join("") + `<button class="btn" data-limpa="${pg}" style="align-self:end">Limpar</button>`;
+      return `<label>${esc(c)}<select data-pg="${pg}" data-col="${esc(c)}"><option value="">Todos</option>${vals.map(v => `<option value="${esc(v)}"${v === atual ? " selected" : ""}>${esc(c === "Medida" ? nm(v) : v)}</option>`).join("")}</select></label>`;
+    }).join("");
+    const tp = TEMPO[pg];
+    if (tp) {
+      const ms = [...new Set(D[tp.t].flatMap(r => tp.meses(r)).filter(Boolean))].sort();
+      const sel = (col, rot) => `<label>${esc(rot)}<select data-pg="${pg}" data-col="${col}"><option value="">Todos</option>${ms.map(m => `<option value="${m}"${SEL[pg][col] === m ? " selected" : ""}>${fmtYM(m)}</option>`).join("")}</select></label>`;
+      h += sel("__de", tp.rot) + sel("__ate", tp.rot2);
+    }
+    box.innerHTML = h + `<button class="btn" data-limpa="${pg}" style="align-self:end">Limpar</button><div class="chips" data-chips="${pg}"></div>`;
   });
 }
 document.addEventListener("change", e => {
   const s = e.target.closest("select[data-pg]"); if (!s) return;
-  SEL[s.dataset.pg][s.dataset.col] = s.value; renderPagina(s.dataset.pg);
+  SEL[s.dataset.pg][s.dataset.col] = s.value; semAnim(s.dataset.pg); renderPagina(s.dataset.pg);
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-limpa]"); if (!b) return;
-  SEL[b.dataset.limpa] = {}; montarFiltros(); renderPagina(b.dataset.limpa);
+  const pg = b.dataset.limpa; SEL[pg] = {}; CF[pg] = []; semAnim(pg); montarFiltros(); renderPagina(pg);
 });
-/* aplica filtros de uma página, com a relação canil → demais tabelas */
-function filtrado(pg) {
+/* seleção por clique nos gráficos */
+const cfTem = (pg, t) => (CF[pg] || []).some(a => a[0] === t[0] && a[1] === t[1] && String(a[2]) === String(t[2]));
+function cfEst(pg, trip) {
+  if (!pg || !trip) return "";
+  if (trip.every(t => cfTem(pg, t))) return " sel";
+  return (CF[pg] || []).some(a => a[0] === trip[0][0] && a[1] === trip[0][1]) ? " dim" : "";
+}
+const cfAt = (pg, trip) => pg && trip ? ` data-cf="${esc(JSON.stringify(trip))}"` : "";
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-cf]"); if (!el) return;
+  const pg = el.closest(".pagina").id.replace("pg-", ""), trip = JSON.parse(el.dataset.cf);
+  const sem = (CF[pg] || []).filter(a => !trip.some(t => t[0] === a[0] && t[1] === a[1]));
+  CF[pg] = trip.every(t => cfTem(pg, t)) ? sem : sem.concat(trip);
+  semAnim(pg); renderPagina(pg);
+});
+document.addEventListener("click", e => {
+  const x = e.target.closest("[data-rm]"); if (!x) return;
+  const [pg, i] = x.dataset.rm.split("|"); CF[pg].splice(+i, 1); semAnim(pg); renderPagina(pg);
+});
+function renderChips(pg) {
+  const box = document.querySelector(`[data-chips="${pg}"]`); if (!box) return;
+  const a = CF[pg] || [];
+  box.innerHTML = a.length ? `<span style="font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--suave);font-weight:700;align-self:center">Seleção nos gráficos</span>` + a.map(([t, c, v], i) => `<span class="chip" data-rm="${pg}|${i}" title="Remover esta seleção">${esc(c === "Ano-mês" ? "Mês" : c)}: ${esc(c === "Ano-mês" ? fmtYM(v) : nm(v))} ✕</span>`).join("") : "";
+}
+const valorDe = (r, c) => (r[c] === "" || r[c] == null) ? "(vazio)" : r[c];
+/* aplica filtros de uma página. `ignora`: coluna(s) cuja seleção por clique não vale (para o próprio gráfico mostrar as alternativas) */
+function filtrado(pg, ignora) {
   const f = SEL[pg] || {}; const spec = FILTROS[pg] || [];
-  let canis = D.canis.filter(r => spec.every(([t, c]) => t !== "canis" || !f[c] || r[c] === f[c]));
+  const ig = [].concat(ignora || []);
+  const cf = (CF[pg] || []).filter(a => !ig.includes(a[1]));
+  const tp = TEMPO[pg], de = f.__de || "", ate = f.__ate || "";
+  const ok = (t, r) => cf.every(([ft, c, v]) => (ft === t || (COMPART.has(c) && c in r)) ? String(valorDe(r, c)) === String(v) : true)
+    && (!tp || tp.t !== t || (!de && !ate) || tp.meses(r).some(m => m && (!de || m >= de) && (!ate || m <= ate)));
+  const canis = D.canis.filter(r => spec.every(([t, c]) => t !== "canis" || !f[c] || r[c] === f[c]) && ok("canis", r));
   const permitidos = new Set(canis.map(r => r["Canil"]));
-  // filtros de coluna de outra tabela (ex.: Companhia · pelotão) valem para qualquer tabela que tenha a coluna
+  const reduz = canis.length !== D.canis.length;
   const aplica = t => D[t].filter(r =>
-    (spec.every(([tt]) => tt !== "canis") || !("Canil" in r) || permitidos.has(r["Canil"])) &&
-    spec.every(([tt, c]) => tt === "canis" || !f[c] || !(c in r) || r[c] === f[c]));
+    (!reduz || !("Canil" in r) || permitidos.has(r["Canil"])) &&
+    spec.every(([tt, c]) => tt === "canis" || !f[c] || !(c in r) || r[c] === f[c]) && ok(t, r));
   const caes = aplica("caes"), pend = aplica("pend"), eventos = aplica("eventos");
   return { canis, caes, ativos: caes.filter(c => c._ativo), pend, eventos };
 }
@@ -554,10 +640,11 @@ function filtrado(pg) {
 /* ================= componentes ================= */
 let seqAnim = 0;
 function cardHTML(rot, valor, o = {}) {
-  const cls = o.cor ? " v-" + o.cor : "";
+  const cor = o.neg ? "verm" : o.cor;
+  const cls = cor ? " v-" + cor : "";
   return `<div class="led${cls}" style="animation:entra .6s ${(o.i || 0) * 60}ms both"><div class="conteudo card">
     <div class="rot">${esc(rot)}</div>
-    <div class="val ${o.m ? "m" : ""}" data-count='${JSON.stringify({ v: o.v ?? null, f: o.f || "int" })}'>${esc(valor)}</div>
+    <div class="val ${o.m ? "m" : ""}${o.neg ? " neg" : ""}" data-count='${JSON.stringify({ v: o.v ?? null, f: o.f || "int" })}'>${esc(valor)}</div>
     ${o.barra != null ? `<div class="barra"><i data-w="${Math.min(100, Math.max(0, o.barra * 100))}"></i></div>` : ""}
   </div></div>`;
 }
@@ -567,8 +654,8 @@ function pillCard(rot, txt, o = {}) {
   const led = c === "ok" ? "verde" : c === "no" ? "verm" : c === "am" ? "ambar" : "";
   return `<div class="led ${led ? "v-" + led : ""}" style="animation:entra .6s ${(o.i || 0) * 60}ms both"><div class="conteudo card"><div class="rot">${esc(rot)}</div><div><span class="pill ${c}">${esc(txt)}</span></div></div></div>`;
 }
-function textoCard(rot, txt, i = 0) {
-  return `<div class="led" style="animation:entra .6s ${i * 60}ms both"><div class="conteudo card"><div class="rot">${esc(rot)}</div><div class="val txt">${esc(txt)}</div></div></div>`;
+function textoCard(rot, txt, i = 0, neg = false) {
+  return `<div class="led${neg ? " v-verm" : ""}" style="animation:entra .6s ${i * 60}ms both"><div class="conteudo card"><div class="rot">${esc(rot)}</div><div class="val txt${neg ? " neg" : ""}">${esc(txt)}</div></div></div>`;
 }
 const PAL = ["#9b8a5c", "#1a1a1a", "#d4a93f", "#b3402f", "#6b7a4a", "#7a7f86", "#c9b98a", "#444"];
 function contar(rows, chave, valor = () => 1) {
@@ -578,41 +665,62 @@ function contar(rows, chave, valor = () => 1) {
 }
 function barras(pares, o = {}) {
   if (!pares.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
-  const max = Math.max(...pares.map(p => p[1]), 1);
-  return `<div class="hb">${pares.map(([n, v], i) => `<div class="linha"><span class="nome" title="${esc(n)}">${esc(n)}</span><span class="trilho"><i data-w="${(v / max) * 100}" style="transition-delay:${i * 40}ms"></i></span><span class="num">${o.fmt ? o.fmt(v) : fmtInt(v)}</span></div>`).join("")}</div>`;
+  const max = Math.max(...pares.map(p => p[1]), 1), nome = o.nome || (x => x);
+  return `<div class="hb">${pares.map(([n, v], i) => {
+    const tr = o.cf ? [[o.cf[0], o.cf[1], n]] : null;
+    return `<div class="linha${tr ? " cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)}${tr ? ` title="${esc(nome(n))}: ${fmtInt(v)} · clique para filtrar"` : ""}><span class="nome" title="${esc(nome(n))}">${esc(nome(n))}</span><span class="trilho"><i data-w="${(v / max) * 100}" style="transition-delay:${i * 40}ms"></i></span><span class="num">${o.fmt ? o.fmt(v) : fmtInt(v)}</span></div>`;
+  }).join("")}</div>`;
 }
-function barrasEmpilhadas(rows, chave, serie, ordemSeries) {
+function barrasEmpilhadas(rows, chave, serie, ordemSeries, o = {}) {
   const cats = [...new Set(rows.map(r => r[chave] || "(vazio)"))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const ss = ordemSeries.filter(s => rows.some(r => r[serie] === s));
   if (!cats.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
   const tot = cats.map(c => rows.filter(r => (r[chave] || "(vazio)") === c).length); const max = Math.max(...tot, 1);
   const cor = { "Vencida": "#ff5d6c", "A vencer": "#ffb547", "Pendente": "#9fb4ff" };
-  return `<div class="hb">${cats.map((c, i) => `<div class="linha"><span class="nome" title="${esc(c)}">${esc(c)}</span><span class="trilho">${ss.map(s => { const n = rows.filter(r => (r[chave] || "(vazio)") === c && r[serie] === s).length; return n ? `<i data-w="${n / max * 100}" style="background:${cor[s] || "#ccc"};box-shadow:0 0 10px ${cor[s] || "#ccc"};transition-delay:${i * 40}ms" title="${s}: ${n}"></i>` : ""; }).join("")}</span><span class="num">${tot[i]}</span></div>`).join("")}</div>
+  return `<div class="hb">${cats.map((c, i) => {
+    const trM = [[o.t, chave, c]];
+    return `<div class="linha cl${cfEst(o.pg, trM)}"><span class="nome"${cfAt(o.pg, trM)} title="${esc(nm(c))}">${esc(nm(c))}</span><span class="trilho alto">${ss.map(s => {
+      const n = rows.filter(r => (r[chave] || "(vazio)") === c && r[serie] === s).length; if (!n) return "";
+      const tr2 = [[o.t, chave, c], [o.t, serie, s]], w = n / max * 100;
+      return `<i class="${cfEst(o.pg, tr2).trim()}"${cfAt(o.pg, tr2)} data-w="${w}" style="background:${cor[s] || "#ccc"};box-shadow:0 0 10px ${cor[s] || "#ccc"};transition-delay:${i * 40}ms" title="${esc(nm(c))} · ${s}: ${n} (clique para filtrar)">${w >= 7 ? n : ""}</i>`;
+    }).join("")}</span><span class="num">${tot[i]}</span></div>`;
+  }).join("")}</div>
     <div class="leg">${ss.map(s => `<span><b style="background:${cor[s] || "#ccc"}"></b>${esc(s)}</span>`).join("")}</div>`;
 }
-function rosca(pares, centro) {
+function rosca(pares, centro, o = {}) {
   const tot = pares.reduce((s, p) => s + p[1], 0);
   if (!tot) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
   const R = 54, C = 2 * Math.PI * R; let acc = 0;
-  const arcos = pares.map(([n, v], i) => { const len = v / tot * C; const a = `<circle cx="75" cy="75" r="${R}" stroke="${PAL[i % PAL.length]}" stroke-dasharray="0 ${C}" data-d="${Math.max(len - 2, 0)} ${C}" stroke-dashoffset="${-acc}"/>`; acc += len; return a; }).join("");
+  const trOf = n => o.cf ? [[o.cf[0], o.cf[1], n]] : null;
+  const arcos = pares.map(([n, v], i) => { const len = v / tot * C, tr = trOf(n); const a = `<circle class="${tr ? "cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)} cx="75" cy="75" r="${R}" stroke="${PAL[i % PAL.length]}" stroke-dasharray="0 ${C}" data-d="${Math.max(len - 2, 0)} ${C}" stroke-dashoffset="${-acc}"><title>${esc(nm(n))}: ${fmtInt(v)}</title></circle>`; acc += len; return a; }).join("");
   return `<div class="rosca"><div class="centro"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" stroke="rgba(255,255,255,.07)"/>${arcos}</svg><div class="tot">${fmtInt(tot)}<small>${esc(centro || "total")}</small></div></div>
-    <ul>${pares.map(([n, v], i) => `<li><b style="background:${PAL[i % PAL.length]}"></b>${esc(n)} · <strong>${fmtInt(v)}</strong> (${fmtPct(v / tot)})</li>`).join("")}</ul></div>`;
+    <ul>${pares.map(([n, v], i) => { const tr = trOf(n); return `<li${tr ? ` class="cl${cfEst(o.pg, tr)}"` : ""}${cfAt(o.pg, tr)}><b style="background:${PAL[i % PAL.length]}"></b>${esc(nm(n))} · <strong>${fmtInt(v)}</strong> (${fmtPct(v / tot)})</li>`; }).join("")}</ul></div>`;
 }
-function colunas(pares) {
+/* colunas duplas: canis e cães ativos por RPM */
+function colunasDuplas(canis, o = {}) {
+  const rpms = ord(unicos(canis, c => c["RPM"]), x => x).sort((a, b) => String(a).localeCompare(String(b), "pt-BR", { numeric: true }));
+  if (!rpms.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
+  const dados = rpms.map(r => { const g = canis.filter(c => c["RPM"] === r); return [r, g.length, soma(g, c => c["Cães ativos"])]; });
+  const max = Math.max(...dados.map(d => Math.max(d[1], d[2])), 1);
+  const h = v => Math.max(v / max * 86, v ? 3 : 0);
+  return `<div class="cols dupla">${dados.map(([r, nc, nd], i) => { const tr = o.cf ? [[o.cf[0], o.cf[1], r]] : null;
+    return `<div class="c${tr ? " cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)} title="${esc(r)}: ${nc} canis · ${fmtInt(nd)} cães ativos${tr ? " · clique para filtrar" : ""}"><div class="par2"><div class="b"><em>${fmtInt(nc)}</em><i data-h="${h(nc)}" style="transition-delay:${i * 50}ms"></i></div><div class="b s2"><em>${fmtInt(nd)}</em><i data-h="${h(nd)}" style="transition-delay:${i * 50 + 40}ms"></i></div></div><span>${esc(String(r).replace(/ RPM| ª RPM/, ""))}</span></div>`; }).join("")}</div>
+    <div class="leg"><span><b style="background:var(--led1)"></b>Canis</span><span><b style="background:var(--led3)"></b>Cães ativos</span></div>`;
+}
+function linhaGrafico(pares, o = {}) {
   if (!pares.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
-  const max = Math.max(...pares.map(p => p[1]), 1);
-  return `<div class="cols">${pares.map(([n, v], i) => `<div class="c"><em>${fmtInt(v)}</em><i data-h="${v / max * 100}" style="transition-delay:${i * 50}ms"></i><span title="${esc(n)}">${esc(String(n).replace(/ RPM| ª RPM/, ""))}</span></div>`).join("")}</div>`;
-}
-function linhaGrafico(pares) {
-  if (pares.length < 2) return pares.length ? barras(pares) : `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
+  const fm = o.fmt || (x => x);
+  if (pares.length < 2) return barras(pares, { ...o, nome: fm });
   const W = 520, H = 190, px = 28, py = 22, max = Math.max(...pares.map(p => p[1]), 1);
   const pts = pares.map(([n, v], i) => [px + i * (W - 2 * px) / (pares.length - 1), H - py - v / max * (H - 2 * py - 14)]);
   const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const len = pts.reduce((s, p, i) => i ? s + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0).toFixed(0);
-  const passo = Math.ceil(pares.length / 10);
+  const passo = Math.ceil(pares.length / 10), larg = (W - 2 * px) / (pares.length - 1);
+  const trOf = n => o.cf ? [[o.cf[0], o.cf[1], n]] : null;
   return `<div class="linhag"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></linearGradient></defs>
     <path class="a" d="${d} L${pts[pts.length - 1][0]} ${H - py} L${pts[0][0]} ${H - py}Z"/><path class="l" style="--len:${len}" d="${d}"/>
-    ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4"><title>${esc(pares[i][0])}: ${pares[i][1]}</title></circle>${i % passo === 0 ? `<text x="${p[0]}" y="${H - 4}" text-anchor="middle">${esc(pares[i][0])}</text>` : ""}`).join("")}</svg></div>`;
+    ${o.cf ? pts.map((p, i) => `<rect class="cl" x="${p[0] - larg / 2}" y="0" width="${larg}" height="${H}" fill="transparent"${cfAt(o.pg, trOf(pares[i][0]))}/>`).join("") : ""}
+    ${pts.map((p, i) => { const tr = trOf(pares[i][0]); return `<circle class="${tr ? "cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)} cx="${p[0]}" cy="${p[1]}" r="4"><title>${esc(fm(pares[i][0]))}: ${pares[i][1]}</title></circle><text class="vn" x="${p[0]}" y="${p[1] - 9}" text-anchor="middle">${fmtInt(pares[i][1])}</text>${i % passo === 0 ? `<text x="${p[0]}" y="${H - 4}" text-anchor="middle">${esc(fm(pares[i][0]))}</text>` : ""}`; }).join("")}</svg></div>`;
 }
 const classe = s => String(s || "").normalize("NFD").replace(/[̀-ͯ\s]/g, "").replace(/[^A-Za-z]/g, "");
 function tag(s) { if (!s) return ""; const k = classe(s); const m = /^Vence/.test(s) ? "Avencer" : /^Vigente|^Noprazo/.test(s) ? "Vigente" : k === "Pendente" ? "Pend" : k; return `<span class="tag ${m}">${esc(s)}</span>`; }
@@ -622,7 +730,7 @@ function tabela(id, cols, rows, o = {}) {
   let dados = rows.slice();
   if (st) { const [c, dir] = st; dados.sort((a, b) => { const x = a[c], y = b[c]; if (x == null || x === "") return 1; if (y == null || y === "") return -1; const r = (x instanceof Date ? x - y : typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pt-BR", { numeric: true })); return dir * r; }); }
   const lim = o.limite || 300;
-  const cel = (r, c) => { const v = r[c.k]; if (c.tag) return `<td>${tag(v)}</td>`; if (v instanceof Date) return `<td>${fmtData(v)}</td>`; if (typeof v === "number") return `<td class="n">${c.moeda ? fmtBRL(v) : fmtDec(v, Number.isInteger(v) ? 0 : 2)}</td>`; return `<td>${esc(v)}</td>`; };
+  const cel = (r, c) => { const v = r[c.k]; if (c.tag) return `<td>${tag(v)}</td>`; if (c.k === "Medida") return `<td>${esc(nm(v))}</td>`; if (v instanceof Date) return `<td>${fmtData(v)}</td>`; if (typeof v === "number") return `<td class="n${c.dias && v < 0 ? " neg" : ""}">${c.moeda ? fmtBRL(v) : fmtDec(v, Number.isInteger(v) ? 0 : 2)}</td>`; return `<td>${esc(v)}</td>`; };
   const html = `<div class="tab-wrap"><table><thead><tr>${cols.map(c => `<th data-t="${id}" data-c="${esc(c.k)}">${esc(c.n || c.k)}${st && st[0] === c.k ? (st[1] > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
     <tbody>${dados.slice(0, lim).map((r, i) => `<tr style="animation-delay:${Math.min(i, 25) * 18}ms">${cols.map(c => cel(r, c)).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}" class="vazio">Nenhum registro.</td></tr>`}</tbody></table></div>
     ${dados.length > lim ? `<div class="vazio">Mostrando ${lim} de ${dados.length} registros.</div>` : ""}`;
@@ -636,83 +744,94 @@ document.addEventListener("click", e => {
 });
 /* animações pós-render: contagem, barras, roscas, colunas */
 function animar(raiz) {
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  const imediato = raiz.classList.contains("semanim");
+  const exec = fn => imediato ? fn() : requestAnimationFrame(() => requestAnimationFrame(fn));
+  exec(() => {
     raiz.querySelectorAll("[data-w]").forEach(el => el.style.width = el.dataset.w + "%");
     raiz.querySelectorAll("[data-h]").forEach(el => el.style.height = el.dataset.h + "%");
     raiz.querySelectorAll("circle[data-d]").forEach(el => el.setAttribute("stroke-dasharray", el.dataset.d));
     raiz.querySelectorAll(".val[data-count]").forEach(el => {
-      const o = JSON.parse(el.dataset.count); if (o.v == null || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+      const o = JSON.parse(el.dataset.count); if (o.v == null || imediato || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
       const fim = o.v, t0 = performance.now(), dur = 900;
       const f = { int: fmtInt, pct: fmtPct, dec: fmtDec, brl: fmtBRL, dec2: v => fmtDec(v, 2) }[o.f] || fmtInt;
       (function passo(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = f(fim * e); if (k < 1) requestAnimationFrame(passo); else el.textContent = f(fim); })(t0);
     });
-  }));
+  });
 }
 
 /* ================= páginas ================= */
 const pct = (a, f) => a.length ? soma(a, f) / a.length : 0;
+const META = 0.8; // indicadores abaixo desta meta aparecem em vermelho
 function renderVisao() {
-  const { ativos, caes, pend } = filtrado("visao");
+  const PG = "visao", { ativos, pend } = filtrado(PG);
   const n = ativos.length, P = k => pct(ativos, c => c[k]);
-  const v1 = [["Cães ativos", n, "int", null], ["P1 · Vacinação em dia", P("P1 vacinação em dia"), "pct", 1], ["P2 · Vermifugação em dia", P("P2 vermifugação em dia"), "pct", 1],
-    ["P3 · Ectoparasitas em dia", P("P3 ectoparasitas em dia"), "pct", 1], ["P4 · Avaliação periódica", P("P4 avaliação periódica"), "pct", 1], ["P5 · Rastreio de vetores", P("P5 rastreio de vetores"), "pct", 1]];
-  $("#v-cards1").innerHTML = v1.map(([r, v, f, b], i) => cardHTML(r, f === "pct" ? fmtPct(v) : fmtInt(v), { v, f, barra: b ? v : null, i })).join("");
-  const q = soma(ativos, c => c["Q1 campos exigidos"]);
-  const v2 = [["Sem avaliação no programa", soma(ativos, c => c["Sem avaliação no programa"]), "int"], ["Ocorrências em andamento", soma(ativos, c => c["Ocorrências em andamento"]), "int"], ["Cães em tratamento", soma(ativos, c => c["Em tratamento"]), "int"],
-    ["Pendências abertas", pend.length, "int"], ["Medidas vencidas", pend.filter(p => p["Situação"] === "Vencida").length, "int"], ["Completude dos dados (Q1)", q ? soma(ativos, c => c["Q1 campos preenchidos"]) / q : 0, "pct"]];
-  $("#v-cards2").innerHTML = v2.map(([r, v, f], i) => cardHTML(r, f === "pct" ? fmtPct(v) : fmtInt(v), { v, f, i: i + 6, cor: i === 4 && v > 0 ? "verm" : "" })).join("");
-  // g1 por companhia
-  const cias = ord(unicos(ativos, c => c["Companhia · pelotão"]), x => x);
-  const ind = [["P1", "P1 vacinação em dia"], ["P2", "P2 vermifugação em dia"], ["P3", "P3 ectoparasitas em dia"], ["P4", "P4 avaliação periódica"], ["P5", "P5 rastreio de vetores"]];
-  $("#v-g1").innerHTML = cias.length ? `<div class="hb">${cias.map((cia, i) => { const g = ativos.filter(c => c["Companhia · pelotão"] === cia); return `<div class="grupo"><span class="nome" title="${esc(cia)}">${esc(cia)}</span><div class="barras">${ind.map(([s, k], j) => { const p = pct(g, c => c[k]); return `<div class="b"><span class="trilho"><i data-w="${p * 100}" style="background:${PAL[j]};box-shadow:0 0 8px ${PAL[j]};transition-delay:${i * 30 + j * 40}ms"></i></span><span>${fmtPct(p)}</span></div>`; }).join("")}</div></div>`; }).join("")}</div>
+  const v1 = [["Cães ativos", n, "int", null], ["Vacinação em dia", P("P1 vacinação em dia"), "pct", 1], ["Vermifugação em dia", P("P2 vermifugação em dia"), "pct", 1],
+    ["Ectoparasitas em dia", P("P3 ectoparasitas em dia"), "pct", 1], ["Avaliação periódica em dia", P("P4 avaliação periódica"), "pct", 1], ["Rastreio de vetores", P("P5 rastreio de vetores"), "pct", 1]];
+  $("#v-cards1").innerHTML = v1.map(([r, v, f, b], i) => cardHTML(r, f === "pct" ? fmtPct(v) : fmtInt(v), { v, f, barra: b ? v : null, i, neg: f === "pct" && n > 0 && v < META })).join("");
+  const q = soma(ativos, c => c["Q1 campos exigidos"]), compl = q ? soma(ativos, c => c["Q1 campos preenchidos"]) / q : 0;
+  const v2 = [["Sem avaliação no programa", soma(ativos, c => c["Sem avaliação no programa"]), "int", v => v > 0], ["Ocorrências em andamento", soma(ativos, c => c["Ocorrências em andamento"]), "int"], ["Cães em tratamento", soma(ativos, c => c["Em tratamento"]), "int"],
+    ["Pendências abertas", pend.length, "int", v => v > 0], ["Medidas vencidas", pend.filter(p => p["Situação"] === "Vencida").length, "int", v => v > 0], ["Completude do cadastro", compl, "pct", v => q > 0 && v < META]];
+  $("#v-cards2").innerHTML = v2.map(([r, v, f, neg], i) => cardHTML(r, f === "pct" ? fmtPct(v) : fmtInt(v), { v, f, i: i + 6, neg: neg ? neg(v) : false })).join("");
+  // por companhia
+  const A = filtrado(PG, "Companhia · pelotão").ativos;
+  const cias = ord(unicos(A, c => c["Companhia · pelotão"]), x => x);
+  const ind = [["Vacinação", "P1 vacinação em dia"], ["Vermifugação", "P2 vermifugação em dia"], ["Ectoparasitas", "P3 ectoparasitas em dia"], ["Avaliação", "P4 avaliação periódica"], ["Vetores", "P5 rastreio de vetores"]];
+  $("#v-g1").innerHTML = cias.length ? `<div class="hb">${cias.map((cia, i) => { const g = A.filter(c => c["Companhia · pelotão"] === cia), tr = [["caes", "Companhia · pelotão", cia]];
+    return `<div class="grupo cl${cfEst(PG, tr)}"${cfAt(PG, tr)}><span class="nome" title="${esc(cia)}">${esc(cia)}</span><div class="barras">${ind.map(([s, k], j) => { const p = pct(g, c => c[k]); return `<div class="b" title="${esc(s)}: ${fmtPct(p)}"><span class="trilho"><i data-w="${p * 100}" style="background:${PAL[j]};box-shadow:0 0 8px ${PAL[j]};transition-delay:${i * 30 + j * 40}ms"></i></span><span>${fmtPct(p)}</span></div>`; }).join("")}</div></div>`; }).join("")}</div>
     <div class="leg">${ind.map(([s], j) => `<span><b style="background:${PAL[j]}"></b>${s}</span>`).join("")}</div>` : `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
-  $("#v-g2").innerHTML = rosca(contar(ativos, "V10").sort((a, b) => b[1] - a[1]), "cães ativos");
-  $("#v-g3").innerHTML = barras(contar(ativos, "Canil").sort((a, b) => b[1] - a[1]));
+  $("#v-g2").innerHTML = rosca(contar(filtrado(PG, "V10").ativos, "V10").sort((a, b) => b[1] - a[1]), "cães ativos", { pg: PG, cf: ["caes", "V10"] });
+  $("#v-g3").innerHTML = barras(contar(filtrado(PG, "Canil").ativos, "Canil").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["caes", "Canil"] });
   animar($("#pg-visao"));
 }
 function renderPend() {
-  const { pend } = filtrado("pend");
+  const PG = "pend", { pend } = filtrado(PG);
   const por = s => pend.filter(p => p["Situação"] === s).length;
-  const c = [["Pendências abertas", pend.length, "int", ""], ["Vencidas", por("Vencida"), "int", por("Vencida") ? "verm" : ""], ["A vencer (até 30 dias)", por("A vencer"), "int", "ambar"], ["Sem registro (pendentes)", por("Pendente"), "int", ""], ["Cães com pendência", unicos(pend, p => p["Cão"]).length, "int", ""]];
-  $("#p-cards").innerHTML = c.map(([r, v, f, cor], i) => cardHTML(r, fmtInt(v), { v, f, i, cor })).join("");
-  $("#p-g1").innerHTML = barrasEmpilhadas(pend, "Medida", "Situação", ["Vencida", "A vencer", "Pendente"]);
-  $("#p-g2").innerHTML = barras(contar(pend, "Canil").sort((a, b) => b[1] - a[1]));
-  $("#p-g3").innerHTML = barras(contar(pend, "Companhia · pelotão").sort((a, b) => b[1] - a[1]));
-  $("#p-tab").innerHTML = tabela("p-tab", [{ k: "Canil" }, { k: "Cão" }, { k: "Companhia · pelotão" }, { k: "Medida" }, { k: "Situação", tag: 1 }, { k: "Vencimento" }, { k: "Dias para o vencimento", n: "Dias" }], pend, { ordem: ["Dias para o vencimento", 1] });
+  const c = [["Pendências abertas", pend.length, "int", pend.length > 0, ""], ["Vencidas", por("Vencida"), "int", por("Vencida") > 0, ""], ["A vencer (até 30 dias)", por("A vencer"), "int", false, "ambar"], ["Sem registro (pendentes)", por("Pendente"), "int", por("Pendente") > 0, ""], ["Cães com pendência", unicos(pend, p => p["Cão"]).length, "int", unicos(pend, p => p["Cão"]).length > 0, ""]];
+  $("#p-cards").innerHTML = c.map(([r, v, f, neg, cor], i) => cardHTML(r, fmtInt(v), { v, f, i, cor, neg })).join("");
+  $("#p-g1").innerHTML = barrasEmpilhadas(filtrado(PG, ["Medida", "Situação"]).pend, "Medida", "Situação", ["Vencida", "A vencer", "Pendente"], { pg: PG, t: "pend" });
+  $("#p-g2").innerHTML = barras(contar(filtrado(PG, "Canil").pend, "Canil").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["pend", "Canil"] });
+  $("#p-g3").innerHTML = barras(contar(filtrado(PG, "Companhia · pelotão").pend, "Companhia · pelotão").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["pend", "Companhia · pelotão"] });
+  $("#p-tab").innerHTML = tabela("p-tab", [{ k: "Canil" }, { k: "Cão" }, { k: "Companhia · pelotão" }, { k: "Medida" }, { k: "Situação", tag: 1 }, { k: "Vencimento" }, { k: "Dias para o vencimento", n: "Dias", dias: 1 }], pend, { ordem: ["Dias para o vencimento", 1] });
   animar($("#pg-pend"));
 }
+const diasTerm = (r, p) => { const d = r[p + " — término"]; return d instanceof Date ? dias(d) : (r[p + " — dias para o término"] ?? null); };
 function renderCanis() {
-  const { canis } = filtrado("canis"); const n = k => v => canis.filter(c => c[k] === v).length;
-  const c1 = [["Canis registrados", canis.length], ["Com convênio (ações ordinárias)", n("Convênio")("Sim")], ["Com contrato (urgência)", n("Contrato")("Sim")], ["Sem instrumento", n("Cobertura")("Sem instrumento")], ["Atendimento 24 h", n("Atendimento 24 horas")("Sim")], ["Contrarreferência", n("Referência e contrarreferência")("Sim")]];
-  $("#c-cards1").innerHTML = c1.map(([r, v], i) => cardHTML(r, fmtInt(v), { v, i, cor: i === 3 && v ? "verm" : "" })).join("");
+  const PG = "canis", { canis } = filtrado(PG); const n = k => v => canis.filter(c => c[k] === v).length;
+  const semInstr = n("Cobertura")("Sem instrumento"), semInfo = n("Cobertura")("Não informado");
+  const c1 = [["Canis registrados", canis.length, false], ["Com convênio (ações ordinárias)", n("Convênio")("Sim"), false], ["Com contrato (urgência)", n("Contrato")("Sim"), false], ["Sem instrumento", semInstr, semInstr > 0], ["Atendimento 24 h", n("Atendimento 24 horas")("Sim"), false], ["Contrarreferência", n("Referência e contrarreferência")("Sim"), false]];
+  $("#c-cards1").innerHTML = c1.map(([r, v, neg], i) => cardHTML(r, fmtInt(v), { v, i, neg })).join("");
   const venc = canis.filter(c => c["Situação geral dos instrumentos"] === "Vencido").length, avc = canis.filter(c => /^Vence em/.test(c["Situação geral dos instrumentos"])).length;
-  const c2 = [["Sem informação", n("Cobertura")("Não informado"), "int"], ["Instrumentos vencidos", venc, "int"], ["Vencem em até 120 dias", avc, "int"], ["Valor anual informado", soma(canis, c => c["Valor anual total (R$)"]), "brl"]];
-  $("#c-cards2").innerHTML = c2.map(([r, v, f], i) => cardHTML(r, f === "brl" ? fmtBRL(v) : fmtInt(v), { v, f, i: i + 6, m: f === "brl", cor: i === 1 && v ? "verm" : i === 2 && v ? "ambar" : "" })).join("");
-  $("#c-g1").innerHTML = rosca(contar(canis, "Cobertura").sort((a, b) => b[1] - a[1]), "canis");
-  $("#c-g2").innerHTML = barras(contar(canis, "Situação geral dos instrumentos").sort((a, b) => b[1] - a[1]));
-  $("#c-g3").innerHTML = colunas(contar(canis, "RPM").sort((a, b) => a[0].localeCompare(b[0], "pt-BR", { numeric: true })));
-  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "Cães ativos", n: "Cães" }], canis, { ordem: ["Canil", 1] });
+  const c2 = [["Sem informação", semInfo, "int", semInfo > 0, ""], ["Instrumentos vencidos", venc, "int", venc > 0, ""], ["Vencem em até 120 dias", avc, "int", false, avc ? "ambar" : ""], ["Valor anual informado", soma(canis, c => c["Valor anual total (R$)"]), "brl", false, ""]];
+  $("#c-cards2").innerHTML = c2.map(([r, v, f, neg, cor], i) => cardHTML(r, f === "brl" ? fmtBRL(v) : fmtInt(v), { v, f, i: i + 6, m: f === "brl", neg, cor })).join("");
+  $("#c-g1").innerHTML = rosca(contar(filtrado(PG, "Cobertura").canis, "Cobertura").sort((a, b) => b[1] - a[1]), "canis", { pg: PG, cf: ["canis", "Cobertura"] });
+  $("#c-g2").innerHTML = barras(contar(filtrado(PG, "Situação geral dos instrumentos").canis, "Situação geral dos instrumentos").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["canis", "Situação geral dos instrumentos"] });
+  $("#c-g3").innerHTML = colunasDuplas(filtrado(PG, "RPM").canis, { pg: PG, cf: ["canis", "RPM"] });
+  const linhas = canis.map(r => Object.assign({}, r, { "Dias convênio": diasTerm(r, "Convênio"), "Dias contrato": diasTerm(r, "Contrato") }));
+  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "Cães ativos", n: "Cães" }], linhas, { ordem: ["Canil", 1] });
   animar($("#pg-canis"));
 }
 function renderEventos() {
-  const { eventos: ev } = filtrado("eventos");
+  const PG = "eventos", { eventos: ev } = filtrado(PG);
   const custos = ev.map(e => e["Custo (R$)"]).filter(v => v != null), horas = ev.map(e => e["Horas até o primeiro atendimento"]).filter(v => v != null);
   const media = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0;
   const c = [["Registros", ev.length, "int"], ["Ocorrências clínicas", ev.filter(e => e["Tipo de registro"] === "Ocorrência clínica").length, "int"], ["Custo total", custos.reduce((s, v) => s + v, 0), "brl"],
     ["Custo médio por registro", media(custos), "brl"], ["Horas até o 1º atendimento", media(horas), "dec"], ["Dias de afastamento", soma(ev, e => e["Dias de afastamento"]), "int"]];
   const F = { int: fmtInt, brl: fmtBRL, dec: v => fmtDec(v, 1) };
   $("#e-cards").innerHTML = c.map(([r, v, f], i) => cardHTML(r, F[f](v), { v, f, i, m: f === "brl" })).join("");
-  $("#e-g1").innerHTML = linhaGrafico(contar(ev, "Ano-mês").filter(p => p[0] !== "(vazio)").sort((a, b) => a[0].localeCompare(b[0])));
-  $("#e-g2").innerHTML = barras(contar(ev, "Canil").sort((a, b) => b[1] - a[1]));
-  $("#e-g3").innerHTML = rosca(contar(ev, "Tipo de registro").sort((a, b) => b[1] - a[1]), "registros");
+  $("#e-g1").innerHTML = linhaGrafico(contar(filtrado(PG, "Ano-mês").eventos, "Ano-mês").filter(p => p[0] !== "(vazio)").sort((a, b) => a[0].localeCompare(b[0])), { pg: PG, cf: ["eventos", "Ano-mês"], fmt: fmtYM });
+  $("#e-g2").innerHTML = barras(contar(filtrado(PG, "Canil").eventos, "Canil").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["eventos", "Canil"] });
+  $("#e-g3").innerHTML = rosca(contar(filtrado(PG, "Tipo de registro").eventos, "Tipo de registro").sort((a, b) => b[1] - a[1]), "registros", { pg: PG, cf: ["eventos", "Tipo de registro"] });
   $("#e-tab").innerHTML = tabela("e-tab", [{ k: "Data" }, { k: "Cão" }, { k: "Canil" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Categoria" }, { k: "Situação" }, { k: "Local do atendimento", n: "Local" }, { k: "Instrumento utilizado", n: "Instrumento" }, { k: "Quem pagou" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], ev, { ordem: ["Data", -1] });
   animar($("#pg-eventos"));
 }
 
 /* ---- ficha individual ---- */
-let FICHA = { canil: "", cao: "" };
+let FICHA = { rpm: "", canil: "", cao: "" };
 function montarFicha() {
-  const canis = ord(unicos(D.caes, c => c["Canil"]), x => x);
+  const rpms = ord(unicos(D.canis, c => c["RPM"]), x => x);
+  if (!rpms.includes(FICHA.rpm)) FICHA.rpm = "";
+  $("#f-rpm").innerHTML = `<option value="">Todas</option>` + rpms.map(r => `<option${r === FICHA.rpm ? " selected" : ""}>${esc(r)}</option>`).join("");
+  const canis = ord(unicos(D.caes.filter(c => !FICHA.rpm || c["RPM"] === FICHA.rpm), c => c["Canil"]), x => x);
   if (!canis.includes(FICHA.canil)) FICHA.canil = canis[0] || "";
   $("#f-canil").innerHTML = canis.map(c => `<option${c === FICHA.canil ? " selected" : ""}>${esc(c)}</option>`).join("");
   montarCaes();
@@ -722,12 +841,13 @@ function montarCaes() {
   if (!caes.some(c => c["Cão"] === FICHA.cao)) FICHA.cao = caes[0] ? caes[0]["Cão"] : "";
   $("#f-cao").innerHTML = caes.map(c => `<option value="${esc(c["Cão"])}"${c["Cão"] === FICHA.cao ? " selected" : ""}>${esc(c["Cão"])}${c._ativo ? "" : " (inativo)"}</option>`).join("");
 }
+$("#f-rpm").addEventListener("change", e => { FICHA.rpm = e.target.value; montarFicha(); renderFicha(); });
 $("#f-canil").addEventListener("change", e => { FICHA.canil = e.target.value; montarCaes(); renderFicha(); });
 $("#f-cao").addEventListener("change", e => { FICHA.cao = e.target.value; renderFicha(); });
-const MEDIDAS = [["V10", "V10", "Próx. V10"], ["Antirrábica", "Antirrábica", "Próx. antirrábica"], ["Tosse dos canis", "Tosse dos canis", "Próx. tosse"], ["Vermifugação", "Vermifugação", "Próx. vermifugação"], ["Coleira", "Coleira", "Próx. coleira"], ["Antiparasitário oral", "Antiparasitário oral", "Próx. oral"]];
+const MEDIDAS = [["Vacina polivalente", "V10", "Próx. V10"], ["Antirrábica", "Antirrábica", "Próx. antirrábica"], ["Tosse dos canis", "Tosse dos canis", "Próx. tosse"], ["Vermifugação", "Vermifugação", "Próx. vermifugação"], ["Coleira", "Coleira", "Próx. coleira"], ["Antiparasitário oral", "Antiparasitário oral", "Próx. oral"]];
 function agenda(c) {
   const l = [];
-  MEDIDAS.forEach(([n, , p]) => { if (c[p]) l.push({ Medida: p, "Próxima data": c[p] }); });
+  MEDIDAS.forEach(([n, , p]) => { if (c[p]) l.push({ Medida: n, "Próxima data": c[p] }); });
   if (c["Última avaliação"]) { const d = new Date(c["Última avaliação"]); d.setDate(d.getDate() + ((c["Idade (anos)"] || 0) > 7 ? 183 : 365)); l.push({ Medida: "Avaliação periódica", "Próxima data": d }); }
   l.forEach(r => { r["Dias até a data"] = dias(r["Próxima data"]); r["Situação da ação"] = r["Dias até a data"] < 0 ? "Vencida" : r["Dias até a data"] <= 30 ? "A vencer" : "No prazo"; });
   return l;
@@ -739,7 +859,7 @@ function dadosFicha() {
   return { c, pend: D.pend.filter(p => p["Cão"] === c["Cão"] && p["Canil"] === c["Canil"]), ag: agenda(c), hist: D.eventos.filter(e => e["Cão"] === c["Cão"] && e["Canil"] === c["Canil"]) };
 }
 const infoFicha = c => [["Raça", c["Raça"] || "—"], ["Sexo", c["Sexo"] || "—"], ["Idade", c["Idade (anos)"] == null ? "—" : fmtDec(c["Idade (anos)"], 1) + " anos"], ["Função", c["Função"] || "—"], ["Companhia · pelotão", c["Companhia · pelotão"] || "—"], ["Última avaliação", c["Última avaliação"] ? fmtData(c["Última avaliação"]) : "Sem avaliação"]];
-const progFicha = c => [["Vacinação (P1)", sn(c["P1 vacinação em dia"], "Em dia", "Pendente")], ["Vermifugação (P2)", sn(c["P2 vermifugação em dia"], "Em dia", "Pendente")], ["Ectoparasitas (P3)", sn(c["P3 ectoparasitas em dia"], "Em dia", "Pendente")], ["Avaliação periódica (P4)", sn(c["P4 avaliação periódica"], "Em dia", "Pendente")], ["Rastreio de vetores (P5)", sn(c["P5 rastreio de vetores"], "Realizado", "Pendente")], ["Em tratamento", sn(c["Em tratamento"], "Sim", "Não")]];
+const progFicha = c => [["Vacinação", sn(c["P1 vacinação em dia"], "Em dia", "Pendente")], ["Vermifugação", sn(c["P2 vermifugação em dia"], "Em dia", "Pendente")], ["Ectoparasitas", sn(c["P3 ectoparasitas em dia"], "Em dia", "Pendente")], ["Avaliação periódica", sn(c["P4 avaliação periódica"], "Em dia", "Pendente")], ["Rastreio de vetores", sn(c["P5 rastreio de vetores"], "Realizado", "Pendente")], ["Em tratamento", sn(c["Em tratamento"], "Sim", "Não")]];
 function tabMedidas(c) {
   return `<div class="tab-wrap"><table><thead><tr>${MEDIDAS.map(m => `<th>${m[0]}</th><th>Próxima</th>`).join("")}</tr></thead><tbody><tr>${MEDIDAS.map(m => `<td>${esc(c[m[1]] || "—")}</td><td>${c[m[2]] ? fmtData(c[m[2]]) : "—"}</td>`).join("")}</tr></tbody></table></div>`;
 }
@@ -750,11 +870,11 @@ function renderFicha() {
   const f = dadosFicha();
   if (!f) { $("#f-cards1").innerHTML = ""; $("#f-cards2").innerHTML = `<div class="vazio">Sem cão selecionado.</div>`; return; }
   const { c, pend, ag, hist } = f;
-  $("#f-cards1").innerHTML = infoFicha(c).map(([r, v], i) => textoCard(r, v, i)).join("");
+  $("#f-cards1").innerHTML = infoFicha(c).map(([r, v], i) => textoCard(r, v, i, v === "Sem avaliação")).join("");
   $("#f-cards2").innerHTML = progFicha(c).map(([r, v], i) => pillCard(r, v, { i: i + 6, tratamento: r === "Em tratamento" })).join("");
   $("#f-med").innerHTML = tabMedidas(c);
-  $("#f-pen").innerHTML = tabela("f-pen", [{ k: "Medida" }, { k: "Situação", tag: 1 }, { k: "Dias para o vencimento", n: "Dias" }], pend, { ordem: ["Dias para o vencimento", 1] });
-  $("#f-agenda").innerHTML = tabela("f-ag", [{ k: "Medida" }, { k: "Próxima data" }, { k: "Dias até a data", n: "Dias" }, { k: "Situação da ação", n: "Situação", tag: 1 }], ag, { ordem: ["Próxima data", 1] });
+  $("#f-pen").innerHTML = tabela("f-pen", [{ k: "Medida" }, { k: "Situação", tag: 1 }, { k: "Dias para o vencimento", n: "Dias", dias: 1 }], pend, { ordem: ["Dias para o vencimento", 1] });
+  $("#f-agenda").innerHTML = tabela("f-ag", [{ k: "Medida" }, { k: "Próxima data" }, { k: "Dias até a data", n: "Dias", dias: 1 }, { k: "Situação da ação", n: "Situação", tag: 1 }], ag, { ordem: ["Próxima data", 1] });
   $("#f-hist").innerHTML = tabela("f-hi", [{ k: "Data" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Situação" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], hist, { ordem: ["Data", -1] });
   animar($("#pg-ficha"));
 }
@@ -762,7 +882,7 @@ function renderImpressao() {
   const f = dadosFicha(); const el = $("#folha");
   if (!f) { el.innerHTML = `<div class="vazio">Escolha um cão na ficha individual.</div>`; return; }
   const { c, pend, ag, hist } = f;
-  const tb = (cols, rows) => `<table><thead><tr>${cols.map(x => `<th>${x.n || x.k}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(x => { const v = r[x.k]; return v instanceof Date ? `<td>${fmtData(v)}</td>` : x.tag ? `<td>${tag(v)}</td>` : typeof v === "number" ? `<td class="n">${x.moeda ? fmtBRL(v) : fmtInt(v)}</td>` : `<td>${esc(v)}</td>`; }).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}">Sem registros.</td></tr>`}</tbody></table>`;
+  const tb = (cols, rows) => `<table><thead><tr>${cols.map(x => `<th>${x.n || x.k}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(x => { const v = r[x.k]; return x.k === "Medida" ? `<td>${esc(nm(v))}</td>` : v instanceof Date ? `<td>${fmtData(v)}</td>` : x.tag ? `<td>${tag(v)}</td>` : typeof v === "number" ? `<td class="n">${x.moeda ? fmtBRL(v) : fmtInt(v)}</td>` : `<td>${esc(v)}</td>`; }).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}">Sem registros.</td></tr>`}</tbody></table>`;
   el.innerHTML = `<div class="cab"><img src="${LOGO_PMMG}" alt="Escudo da PMMG"><img src="${LOGO_ROCCA}" alt="Escudo da ROCCA"><div style="flex:1"><h3>SAS VET · FICHA SANITÁRIA INDIVIDUAL DO CÃO</h3><p>Polícia Militar de Minas Gerais · Serviço de Assistência à Saúde dos Semoventes Caninos</p></div><div style="text-align:right;font-size:12px"><b>Emitida em</b><br>${fmtData(HOJE)}${SESSAO ? `<br><span style="font-size:10px;color:#555">por ${esc(SESSAO.nome)}</span>` : ""}</div></div>
     <div class="bloco"><div class="pares" style="grid-template-columns:1.1fr .8fr 1.6fr"><div class="par"><small>Cão</small><b style="font-size:20px">${esc(c["Cão"])}</b></div><div class="par"><small>Microchip</small><b>${esc(c["Microchip"] || "—")}</b></div><div class="par"><small>Canil</small><b>${esc(c["Canil"])}</b></div></div></div>
     <div class="bloco"><div class="pares">${infoFicha(c).map(([r, v]) => `<div class="par"><small>${r}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
@@ -785,20 +905,21 @@ const ICONES = {
   usuarios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 11l2 2 3-4"/></svg>',
   impressao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>'
 };
-const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores P1 a P5"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
+const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
 function montarNav() {
   const lista = PAGINAS.filter(p => p[0] !== "usuarios" || (SESSAO && SESSAO.perfil === "Gestor"));
   $("#abas").innerHTML = lista.map(([id, nome]) => `<button data-ir="${id}">${ICONES[id]}${nome}</button>`).join("");
   $("#telhas").innerHTML = lista.slice(1).map(([id, nome, sub], i) => `<div class="telha led" data-ir="${id}" style="animation-delay:${i * 80}ms"><div class="conteudo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px 18px;width:100%;min-height:170px">${ICONES[id]}<b>${nome.toUpperCase()}</b><small>${sub}</small></div></div>`).join("");
 }
 function ir(id) {
+  document.querySelectorAll(".pagina").forEach(p => p.classList.remove("semanim"));
   document.querySelectorAll(".pagina").forEach(p => p.classList.toggle("ativa", p.id === "pg-" + id));
   document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("ativa", b.dataset.ir === id));
   location.hash = id; window.scrollTo({ top: 0, behavior: "smooth" });
   if (carregou) renderPagina(id);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(b.dataset.ir); });
-function renderPagina(id) { ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, ficha: renderFicha, impressao: renderImpressao, usuarios: renderUsuarios })[id]?.(); }
+function renderPagina(id) { renderChips(id); ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, ficha: renderFicha, impressao: renderImpressao, usuarios: renderUsuarios })[id]?.(); }
 function renderTudo() { const a = document.querySelector(".pagina.ativa"); if (a) renderPagina(a.id.replace("pg-", "")); }
 document.querySelectorAll("#btnIrImprimir .ico,#btnImprimir .ico").forEach(e => e.innerHTML = ICONES.impressao);
 $("#btnAtualizar").onclick = carregar;
