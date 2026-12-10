@@ -487,6 +487,16 @@ html[data-tema="claro"] .sem.ok{color:#0c8a55} html[data-tema="claro"] .sem.parc
     </div>
     <div class="led"><div class="conteudo folha" id="folha"></div></div>
   </section>
+
+  <!-- PROJEÇÃO -->
+  <section class="pagina" id="pg-proj">
+    <div class="titulo-pg"><h2>Projeção do custo preventivo em 10 anos</h2><p>Custo da prevenção (vacinas, antiparasitários, demais medicamentos e avaliação clínica periódica) por faixa de idade, sem e com renovação do plantel. Recalculada a cada abertura com o cadastro dos cães; os parâmetros abaixo podem ser alterados.</p></div>
+    <div class="filtros led"><div class="conteudo" id="proj-par" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;width:100%;padding:12px 14px"></div></div>
+    <div id="proj-aviso"></div>
+    <div class="grade g6" id="proj-cards"></div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Custo preventivo por ano (R$ mil)</h3><div class="corpo" id="proj-g"></div></div></div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Detalhamento por ano</h3><div class="corpo" id="proj-tab"></div></div></div>
+  </section>
 </div>
 
 <script>
@@ -1107,9 +1117,10 @@ const ICONES = {
   ficha: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="5.5" cy="10" rx="2" ry="2.8"/><ellipse cx="9.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2" ry="2.8"/><path d="M12 11c3 0 6 3.2 6 6 0 2-1.6 3-3.2 3-1 0-1.8-.5-2.8-.5s-1.8.5-2.8.5C7.6 20 6 19 6 17c0-2.8 3-6 6-6z"/></svg>',
   diag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>',
   usuarios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 11l2 2 3-4"/></svg>',
+  proj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-8"/><path d="M16 6h4v4"/></svg>',
   impressao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>'
 };
-const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["diag", "Diagnóstico", "Questionário das unidades"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
+const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["diag", "Diagnóstico", "Questionário das unidades"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["proj", "Projeção de custo", "Prevenção em 10 anos"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
 function montarNav() {
   const lista = PAGINAS.filter(p => p[0] !== "usuarios" || (SESSAO && SESSAO.perfil === "Gestor"));
   $("#abas").innerHTML = lista.map(([id, nome]) => `<button data-ir="${id}">${ICONES[id]}${nome}</button>`).join("");
@@ -1123,7 +1134,61 @@ function ir(id) {
   if (carregou) renderPagina(id);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(b.dataset.ir); });
-function renderPagina(id) { renderChips(id); ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, diag: renderDiag, ficha: renderFicha, impressao: renderImpressao, usuarios: renderUsuarios })[id]?.(); }
+/* ================= projeção do custo preventivo (10 anos) ================= */
+const PROJ_PADRAO = { prev: 2018.64, outros: 460.77, consulta: 218.25, senior: 7, saida: 10, entrada: 1, doses: 3, dose: 43.125, renova: 1 };
+// prev e outros: Plano Sanitário 2026 do ROCCA (R$ 306.833,30 e R$ 70.036,95) divididos por 152 cães; consulta: Apêndice I do projeto.
+let PROJ_P = Object.assign({}, PROJ_PADRAO);
+try { const s = JSON.parse(localStorage.getItem("sasvet_proj") || "null"); if (s) PROJ_P = Object.assign({}, PROJ_PADRAO, s); } catch (e) { }
+function projetar(nasc, P, ano0) {
+  const N = nasc.length, anos = [], cl = a => (a < P.senior ? P.prev + P.outros + P.consulta : P.prev + P.outros + 2 * P.consulta);
+  const idade = (d, ano) => (new Date(ano, 6, 1) - d) / 31557600000, lag = Math.max(1, P.saida - P.entrada);
+  const reps = [], res = [];
+  let ant = N;
+  for (let k = 0; k < 10; k++) {
+    const ano = ano0 + k, ag = nasc.map(d => idade(d, ano)), at = ag.filter(a => a < P.saida);
+    const custoA = at.reduce((s, a) => s + cl(a), 0), sen = at.filter(a => a >= P.senior).length;
+    const saidas = ant - at.length; ant = at.length;
+    const rep = P.renova ? saidas + (k - lag >= 0 ? reps[k - lag] : 0) : 0; reps.push(rep);
+    const ent = i => P.entrada, atR = reps.reduce((s, r, i) => s + (i <= k && i > k - lag ? r : 0), 0);
+    const senR = reps.reduce((s, r, i) => s + (i <= k - (P.senior - P.entrada) && i > k - lag ? r : 0), 0);
+    const cl1 = P.prev + P.outros + P.consulta, cl2 = P.prev + P.outros + 2 * P.consulta;
+    const custoB = custoA + (atR - senR) * cl1 + senR * cl2 + rep * P.doses * P.dose;
+    res.push({ ano, nA: at.length, custoA, nB: at.length + atR, senB: sen + senR, rep, saidas, custoB });
+  }
+  return res;
+}
+function renderProj() {
+  const hoje = new Date(), ano0 = hoje.getFullYear() + 1, P = PROJ_P;
+  const ativos = D.caes.filter(c => c._ativo), com = ativos.filter(c => c["Nascimento"] instanceof Date && !isNaN(c["Nascimento"]));
+  const nasc = com.map(c => c["Nascimento"]);
+  const declarados = soma(D.canis, c => c["Cães ativos"]);
+  const campos = [["prev", "Prevenção por cão/ano (R$)", 0.01], ["outros", "Demais medicamentos por cão/ano (R$)", 0.01], ["consulta", "Avaliação clínica (R$)", 0.01], ["senior", "Idade sênior (anos)", 1], ["saida", "Idade de saída do serviço (anos)", 1], ["entrada", "Idade do cão de reposição (anos)", 1], ["doses", "Doses da primovacinação", 1], ["dose", "Valor da dose (R$)", 0.001]];
+  $("#proj-par").innerHTML = campos.map(([k, n, st]) => `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--suave)">${n}<input type="number" step="${st}" min="0" data-pk="${k}" value="${P[k]}" style="width:150px"></label>`).join("") +
+    `<label style="display:flex;align-items:center;gap:8px;font-size:12.5px"><input type="checkbox" id="proj-renova" ${P.renova ? "checked" : ""}> Renovar o plantel</label><button class="btn" id="proj-reset">Restaurar padrões</button>`;
+  if (!nasc.length) {
+    ["#proj-cards", "#proj-g", "#proj-tab"].forEach(s => $(s).innerHTML = "");
+    $("#proj-aviso").innerHTML = `<div class="vazio">Nenhum cão ativo com data de nascimento no cadastro. A projeção depende do formulário 2 (cadastro do cão).</div>`; return;
+  }
+  const R = projetar(nasc, P, ano0), tA = R.reduce((s, r) => s + r.custoA, 0), tB = R.reduce((s, r) => s + r.custoB, 0), tr = R.reduce((s, r) => s + r.rep, 0);
+  const c1 = P.prev + P.outros + P.consulta, c2 = P.prev + P.outros + 2 * P.consulta;
+  $("#proj-aviso").innerHTML = `<div style="color:var(--suave);font-size:12.5px;line-height:1.5;margin-bottom:6px">Base: <b>${fmtInt(nasc.length)}</b> cães ativos com data de nascimento no cadastro${declarados > nasc.length ? `, de <b>${fmtInt(declarados)}</b> declarados nos canis (o cadastro individual do interior ainda está sendo suprido; a projeção cresce à medida que ele avança)` : ""}. Idades calculadas em 1º de julho de cada ano. Valores em reais de hoje, sem reajuste.</div>`;
+  const cards = [["Cães na projeção", nasc.length, "int", false], ["Custo por cão/ano, abaixo de " + P.senior + " anos", c1, "brl", false], ["Custo por cão/ano, " + P.senior + " anos ou mais", c2, "brl", false],
+    [`Custo em ${R[0].ano} (com renovação)`, R[0].custoB, "brl", false], ["Total em 10 anos, com renovação", tB, "brl", false], ["Total em 10 anos, sem renovação", tA, "brl", false], ["Reposições em 10 anos", tr, "int", false], [`Cães com ${P.senior}+ anos em ${R[0].ano}`, R[0].senB, "int", false]];
+  $("#proj-cards").innerHTML = cards.map(([r, v, f, neg], i) => cardHTML(r, f === "brl" ? fmtBRL(v) : fmtInt(v), { v, f, i, m: f === "brl", neg })).join("");
+  const mx = Math.max(...R.map(r => Math.max(r.custoA, r.custoB)), 1);
+  $("#proj-g").innerHTML = `<div class="hb">${R.map((r, i) => `<div class="grupo"><span class="nome">${r.ano}</span><div class="barras">
+    <div class="b" title="Sem renovação: ${fmtBRL(r.custoA)} · ${r.nA} cães"><span class="trilho"><i data-w="${r.custoA / mx * 100}" style="background:${PAL[1]}"></i></span><span class="num">${fmtInt(r.custoA / 1000)} mil</span></div>
+    <div class="b" title="Com renovação: ${fmtBRL(r.custoB)} · ${r.nB} cães"><span class="trilho"><i data-w="${r.custoB / mx * 100}" style="background:${PAL[0]}"></i></span><span class="num">${fmtInt(r.custoB / 1000)} mil</span></div></div></div>`).join("")}</div>
+    <div class="leg"><span><b style="background:${PAL[1]}"></b>Sem renovação</span><span><b style="background:${PAL[0]}"></b>Com renovação</span></div>`;
+  $("#proj-tab").innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Ano</th><th>Sem renovação: cães</th><th>Sem renovação: custo</th><th>Saídas</th><th>Reposições</th><th>Com renovação: cães ${P.senior}+ anos</th><th>Com renovação: custo</th></tr></thead><tbody>${R.map(r => `<tr><td>${r.ano}</td><td>${fmtInt(r.nA)}</td><td>${fmtBRL(r.custoA)}</td><td>${fmtInt(r.saidas)}</td><td>${fmtInt(r.rep)}</td><td>${fmtInt(r.senB)}</td><td>${fmtBRL(r.custoB)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td></td><td><b>${fmtBRL(tA)}</b></td><td></td><td><b>${fmtInt(tr)}</b></td><td></td><td><b>${fmtBRL(tB)}</b></td></tr></tbody></table></div>
+    <div style="color:var(--suave);font-size:12px;margin-top:10px;line-height:1.5">Não inclui ração, urgência e emergência, tratamento crônico, cirurgias nem o valor de aquisição ou formação do cão de reposição. A idade de saída, a idade da reposição e a vacinação de filhote são hipóteses dos autores, a definir pelo SAS VET. Metodologia no Apêndice P do Projeto de Intervenção.</div>`;
+  animar($("#pg-proj"));
+}
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.pk; if (!k) return; const v = parseFloat(e.target.value); if (isNaN(v) || v < 0) return; PROJ_P[k] = v; try { localStorage.setItem("sasvet_proj", JSON.stringify(PROJ_P)); } catch (x) { } renderProjResultado(); });
+document.addEventListener("change", e => { if (e.target.id === "proj-renova") { PROJ_P.renova = e.target.checked ? 1 : 0; try { localStorage.setItem("sasvet_proj", JSON.stringify(PROJ_P)); } catch (x) { } renderProjResultado(); } });
+document.addEventListener("click", e => { if (e.target.id === "proj-reset") { PROJ_P = Object.assign({}, PROJ_PADRAO); try { localStorage.removeItem("sasvet_proj"); } catch (x) { } renderProj(); } });
+function renderProjResultado() { const a = document.activeElement, k = a && a.dataset && a.dataset.pk, pos = a && a.selectionStart; renderProj(); if (k) { const n = document.querySelector(`[data-pk="${k}"]`); if (n) n.focus(); } }
+function renderPagina(id) { renderChips(id); ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, diag: renderDiag, ficha: renderFicha, impressao: renderImpressao, proj: renderProj, usuarios: renderUsuarios })[id]?.(); }
 function renderTudo() { const a = document.querySelector(".pagina.ativa"); if (a) renderPagina(a.id.replace("pg-", "")); }
 document.querySelectorAll("#btnIrImprimir .ico,#btnImprimir .ico").forEach(e => e.innerHTML = ICONES.impressao);
 $("#btnAtualizar").onclick = carregar;
