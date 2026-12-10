@@ -490,11 +490,11 @@ html[data-tema="claro"] .sem.ok{color:#0c8a55} html[data-tema="claro"] .sem.parc
 
   <!-- PROJEÇÃO -->
   <section class="pagina" id="pg-proj">
-    <div class="titulo-pg"><h2>Projeção do custo preventivo em 10 anos</h2><p>Custo da prevenção (vacinas, antiparasitários, demais medicamentos e avaliação clínica periódica) por faixa de idade, sem e com renovação do plantel. Recalculada a cada abertura com o cadastro dos cães; os parâmetros abaixo podem ser alterados.</p></div>
+    <div class="titulo-pg"><h2>Projeção do custo preventivo em 10 anos</h2><p>Custo da prevenção (vacinas, antiparasitários, demais medicamentos e avaliação clínica periódica) por faixa de idade, com renovação do plantel: cada cão sai do serviço aos 12 anos e é substituído por outro. A linha tracejada mostra, só como referência, o custo se não houvesse reposição. Recalculada a cada abertura com o cadastro dos cães; os parâmetros abaixo podem ser alterados.</p></div>
     <div class="filtros led"><div class="conteudo" id="proj-par" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;width:100%;padding:12px 14px"></div></div>
     <div id="proj-aviso"></div>
     <div class="grade g6" id="proj-cards"></div>
-    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Custo preventivo por ano (R$ mil)</h3><div class="corpo" id="proj-g"></div></div></div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Custo preventivo anual (R$ mil)</h3><div class="corpo" id="proj-g"></div></div></div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Detalhamento por ano</h3><div class="corpo" id="proj-tab"></div></div></div>
   </section>
 </div>
@@ -1135,10 +1135,10 @@ function ir(id) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(b.dataset.ir); });
 /* ================= projeção do custo preventivo (10 anos) ================= */
-const PROJ_PADRAO = { prev: 2018.64, outros: 460.77, consulta: 218.25, senior: 7, saida: 10, entrada: 1, doses: 3, dose: 43.125, renova: 1 };
+const PROJ_PADRAO = { prev: 2018.64, outros: 460.77, consulta: 218.25, senior: 7, saida: 12, entrada: 1, doses: 3, dose: 43.125, renova: 1 };
 // prev e outros: Plano Sanitário 2026 do ROCCA (R$ 306.833,30 e R$ 70.036,95) divididos por 152 cães; consulta: Apêndice I do projeto.
 let PROJ_P = Object.assign({}, PROJ_PADRAO);
-try { const s = JSON.parse(localStorage.getItem("sasvet_proj") || "null"); if (s) PROJ_P = Object.assign({}, PROJ_PADRAO, s); } catch (e) { }
+try { const s = JSON.parse(localStorage.getItem("sasvet_proj2") || "null"); if (s) PROJ_P = Object.assign({}, PROJ_PADRAO, s); } catch (e) { }
 function projetar(nasc, P, ano0) {
   const N = nasc.length, anos = [], cl = a => (a < P.senior ? P.prev + P.outros + P.consulta : P.prev + P.outros + 2 * P.consulta);
   const idade = (d, ano) => (new Date(ano, 6, 1) - d) / 31557600000, lag = Math.max(1, P.saida - P.entrada);
@@ -1157,6 +1157,25 @@ function projetar(nasc, P, ano0) {
   }
   return res;
 }
+function projLinha(R) {
+  const W = 760, H = 320, ml = 58, mr = 24, mt = 26, mb = 40, iw = W - ml - mr, ih = H - mt - mb;
+  const mx0 = Math.max(...R.map(r => Math.max(r.custoA, r.custoB))), passo = mx0 > 600000 ? 100000 : 50000;
+  const mn = Math.floor(Math.min(...R.map(r => Math.min(r.custoA, r.custoB))) / passo) * passo * 0, top = Math.ceil(mx0 * 1.08 / passo) * passo;
+  const x = i => ml + 18 + (R.length > 1 ? i / (R.length - 1) * (iw - 36) : iw / 2), y = v => mt + ih - (v - mn) / (top - mn) * ih;
+  let grade = "";
+  for (let v = mn; v <= top + 1; v += passo) grade += `<line x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".13"/><text x="${ml - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fmtInt(v / 1000)}</text>`;
+  const eixo = R.map((r, i) => `<text x="${x(i)}" y="${H - mb + 20}" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".8">${r.ano}</text>`).join("");
+  const pts = k => R.map((r, i) => `${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join(" ");
+  const bolas = (k, cor, lbl) => R.map((r, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(r[k]).toFixed(1)}" r="4.2" fill="${cor}" stroke="var(--painel)" stroke-width="1.5"><title>${r.ano} · ${lbl}: ${fmtBRL(r[k])}</title></circle>`).join("");
+  const rot = R.map((r, i) => `<text x="${x(i).toFixed(1)}" y="${(y(r.custoB) - 10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">${fmtInt(r.custoB / 1000)}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Custo preventivo anual projetado, em R$ mil, de ${R[0].ano} a ${R[R.length - 1].ano}" style="width:100%;height:auto;max-height:360px;color:var(--texto)">
+    ${grade}${eixo}
+    <polyline points="${pts("custoA")}" fill="none" stroke="var(--suave)" stroke-width="2" stroke-dasharray="6 5"/>
+    <polyline points="${pts("custoB")}" fill="none" stroke="${PAL[2]}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${bolas("custoA", "var(--suave)", "sem reposição")}${bolas("custoB", PAL[2], "com renovação")}${rot}
+    <text x="${ml}" y="14" font-size="11" fill="currentColor" opacity=".7">R$ mil por ano</text></svg>
+    <div class="leg"><span><b style="background:${PAL[2]}"></b>Com renovação (cão sai aos ${PROJ_P.saida} anos e é substituído)</span><span><b style="background:var(--suave)"></b>Referência: sem reposição (tracejada)</span></div>`;
+}
 function renderProj() {
   const hoje = new Date(), ano0 = hoje.getFullYear() + 1, P = PROJ_P;
   const ativos = D.caes.filter(c => c._ativo), com = ativos.filter(c => c["Nascimento"] instanceof Date && !isNaN(c["Nascimento"]));
@@ -1173,20 +1192,17 @@ function renderProj() {
   const c1 = P.prev + P.outros + P.consulta, c2 = P.prev + P.outros + 2 * P.consulta;
   $("#proj-aviso").innerHTML = `<div style="color:var(--suave);font-size:12.5px;line-height:1.5;margin-bottom:6px">Base: <b>${fmtInt(nasc.length)}</b> cães ativos com data de nascimento no cadastro${declarados > nasc.length ? `, de <b>${fmtInt(declarados)}</b> declarados nos canis (o cadastro individual do interior ainda está sendo suprido; a projeção cresce à medida que ele avança)` : ""}. Idades calculadas em 1º de julho de cada ano. Valores em reais de hoje, sem reajuste.</div>`;
   const cards = [["Cães na projeção", nasc.length, "int", false], ["Custo por cão/ano, abaixo de " + P.senior + " anos", c1, "brl", false], ["Custo por cão/ano, " + P.senior + " anos ou mais", c2, "brl", false],
-    [`Custo em ${R[0].ano} (com renovação)`, R[0].custoB, "brl", false], ["Total em 10 anos, com renovação", tB, "brl", false], ["Total em 10 anos, sem renovação", tA, "brl", false], ["Reposições em 10 anos", tr, "int", false], [`Cães com ${P.senior}+ anos em ${R[0].ano}`, R[0].senB, "int", false]];
+    [`Custo em ${R[0].ano} (com renovação)`, R[0].custoB, "brl", false], ["Total em 10 anos, com renovação", tB, "brl", false], ["Total em 10 anos, sem reposição (referência)", tA, "brl", false], ["Reposições em 10 anos", tr, "int", false], [`Cães com ${P.senior}+ anos em ${R[0].ano}`, R[0].senB, "int", false]];
   $("#proj-cards").innerHTML = cards.map(([r, v, f, neg], i) => cardHTML(r, f === "brl" ? fmtBRL(v) : fmtInt(v), { v, f, i, m: f === "brl", neg })).join("");
   const mx = Math.max(...R.map(r => Math.max(r.custoA, r.custoB)), 1);
-  $("#proj-g").innerHTML = `<div class="hb">${R.map((r, i) => `<div class="grupo"><span class="nome">${r.ano}</span><div class="barras">
-    <div class="b" title="Sem renovação: ${fmtBRL(r.custoA)} · ${r.nA} cães"><span class="trilho"><i data-w="${r.custoA / mx * 100}" style="background:${PAL[1]}"></i></span><span class="num">${fmtInt(r.custoA / 1000)} mil</span></div>
-    <div class="b" title="Com renovação: ${fmtBRL(r.custoB)} · ${r.nB} cães"><span class="trilho"><i data-w="${r.custoB / mx * 100}" style="background:${PAL[0]}"></i></span><span class="num">${fmtInt(r.custoB / 1000)} mil</span></div></div></div>`).join("")}</div>
-    <div class="leg"><span><b style="background:${PAL[1]}"></b>Sem renovação</span><span><b style="background:${PAL[0]}"></b>Com renovação</span></div>`;
-  $("#proj-tab").innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Ano</th><th>Sem renovação: cães</th><th>Sem renovação: custo</th><th>Saídas</th><th>Reposições</th><th>Com renovação: cães ${P.senior}+ anos</th><th>Com renovação: custo</th></tr></thead><tbody>${R.map(r => `<tr><td>${r.ano}</td><td>${fmtInt(r.nA)}</td><td>${fmtBRL(r.custoA)}</td><td>${fmtInt(r.saidas)}</td><td>${fmtInt(r.rep)}</td><td>${fmtInt(r.senB)}</td><td>${fmtBRL(r.custoB)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td></td><td><b>${fmtBRL(tA)}</b></td><td></td><td><b>${fmtInt(tr)}</b></td><td></td><td><b>${fmtBRL(tB)}</b></td></tr></tbody></table></div>
+  $("#proj-g").innerHTML = projLinha(R);
+  $("#proj-tab").innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Ano</th><th>Sem reposição: cães</th><th>Sem reposição: custo</th><th>Saídas</th><th>Reposições</th><th>Com renovação: cães ${P.senior}+ anos</th><th>Com renovação: custo</th></tr></thead><tbody>${R.map(r => `<tr><td>${r.ano}</td><td>${fmtInt(r.nA)}</td><td>${fmtBRL(r.custoA)}</td><td>${fmtInt(r.saidas)}</td><td>${fmtInt(r.rep)}</td><td>${fmtInt(r.senB)}</td><td>${fmtBRL(r.custoB)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td></td><td><b>${fmtBRL(tA)}</b></td><td></td><td><b>${fmtInt(tr)}</b></td><td></td><td><b>${fmtBRL(tB)}</b></td></tr></tbody></table></div>
     <div style="color:var(--suave);font-size:12px;margin-top:10px;line-height:1.5">Não inclui ração, urgência e emergência, tratamento crônico, cirurgias nem o valor de aquisição ou formação do cão de reposição. A idade de saída, a idade da reposição e a vacinação de filhote são hipóteses dos autores, a definir pelo SAS VET. Metodologia no Apêndice P do Projeto de Intervenção.</div>`;
   animar($("#pg-proj"));
 }
-document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.pk; if (!k) return; const v = parseFloat(e.target.value); if (isNaN(v) || v < 0) return; PROJ_P[k] = v; try { localStorage.setItem("sasvet_proj", JSON.stringify(PROJ_P)); } catch (x) { } renderProjResultado(); });
-document.addEventListener("change", e => { if (e.target.id === "proj-renova") { PROJ_P.renova = e.target.checked ? 1 : 0; try { localStorage.setItem("sasvet_proj", JSON.stringify(PROJ_P)); } catch (x) { } renderProjResultado(); } });
-document.addEventListener("click", e => { if (e.target.id === "proj-reset") { PROJ_P = Object.assign({}, PROJ_PADRAO); try { localStorage.removeItem("sasvet_proj"); } catch (x) { } renderProj(); } });
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.pk; if (!k) return; const v = parseFloat(e.target.value); if (isNaN(v) || v < 0) return; PROJ_P[k] = v; try { localStorage.setItem("sasvet_proj2", JSON.stringify(PROJ_P)); } catch (x) { } renderProjResultado(); });
+document.addEventListener("change", e => { if (e.target.id === "proj-renova") { PROJ_P.renova = e.target.checked ? 1 : 0; try { localStorage.setItem("sasvet_proj2", JSON.stringify(PROJ_P)); } catch (x) { } renderProjResultado(); } });
+document.addEventListener("click", e => { if (e.target.id === "proj-reset") { PROJ_P = Object.assign({}, PROJ_PADRAO); try { localStorage.removeItem("sasvet_proj2"); } catch (x) { } renderProj(); } });
 function renderProjResultado() { const a = document.activeElement, k = a && a.dataset && a.dataset.pk, pos = a && a.selectionStart; renderProj(); if (k) { const n = document.querySelector(`[data-pk="${k}"]`); if (n) n.focus(); } }
 function renderPagina(id) { renderChips(id); ({ visao: renderVisao, pend: renderPend, canis: renderCanis, eventos: renderEventos, diag: renderDiag, ficha: renderFicha, impressao: renderImpressao, proj: renderProj, usuarios: renderUsuarios })[id]?.(); }
 function renderTudo() { const a = document.querySelector(".pagina.ativa"); if (a) renderPagina(a.id.replace("pg-", "")); }
