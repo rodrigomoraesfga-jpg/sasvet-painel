@@ -674,6 +674,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Tipos de registro</h3><div class="corpo" id="e-g3"></div></div></div>
     </div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Registros e custo por instrumento utilizado</h3><div class="corpo" id="e-g4"></div></div></div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Referência de custo previsto (Pregão n.º 32/2026)</h3><div class="corpo" id="e-ref"></div></div></div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Últimos registros</h3><div class="corpo" id="e-tab"></div></div></div>
   </section>
 
@@ -1225,6 +1226,9 @@ function renderEventos() {
   const linhasI = INSTR.concat(outros.map(p => p[0])).map(n => [n, mI[n] || 0]);
   const custoI = n => ev.filter(e => e["Instrumento utilizado"] === n).reduce((s, e) => s + (+e["Custo (R$)"] || 0), 0);
   $("#e-g4").innerHTML = barras(linhasI, { pg: PG, cf: ["eventos", "Instrumento utilizado"] }) + `<div class="rodape-nota" style="margin-top:10px">Custo registrado: ${linhasI.map(([n]) => `${n}: ${fmtBRL(custoI(n))}`).join(" · ")}. As cinco opções aparecem mesmo sem registros; o pregão e o credenciamento dependem de o formulário 3 oferecê-las.</div>`;
+  const REF_N = 152, REF_HOM = 277431.96, REF_EST = 376730.60, cao1 = PROJ_PADRAO.prev + PROJ_PADRAO.outros;
+  const regPreg = ev.filter(e => e["Instrumento utilizado"] === "Pregão ou registro de preços (insumos)").reduce((s, e) => s + (+e["Custo (R$)"] || 0), 0);
+  $("#e-ref").innerHTML = `<div class="grade g6">${[["Valor homologado (anual)", fmtBRL(REF_HOM)], ["Valor estimado", fmtBRL(REF_EST)], ["Insumos por cão/ano", fmtBRL(cao1)], ["Prevenção por cão/ano", fmtBRL(PROJ_PADRAO.prev)], ["Demais por cão/ano", fmtBRL(PROJ_PADRAO.outros)], ["Custo registrado (pregão)", fmtBRL(regPreg)]].map(([r, v], i) => cardHTML(r, v, { i })).join("")}</div><div class="rodape-nota" style="margin-top:10px">Referência fixa, não filtrada: valor homologado do Pregão n.º 32/2026 (PNCP) dividido por ${REF_N} cães. A divisão entre prevenção e demais segue a proporção do Plano Sanitário 2026 e é premissa. O valor depende de confirmação em empenho. O custo registrado soma só os eventos lançados com esse instrumento e respeita os filtros acima.</div>`;
   $("#e-tab").innerHTML = tabela("e-tab", [{ k: "Data" }, { k: "Cão" }, { k: "Canil" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Categoria" }, { k: "Situação" }, { k: "Local do atendimento", n: "Local" }, { k: "Instrumento utilizado", n: "Instrumento" }, { k: "Quem pagou" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], ev, { ordem: ["Data", -1] });
   animar($("#pg-eventos"));
 }
