@@ -673,6 +673,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Registros por canil</h3><div class="corpo" id="e-g2"></div></div></div>
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Tipos de registro</h3><div class="corpo" id="e-g3"></div></div></div>
     </div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Registros e custo por instrumento utilizado</h3><div class="corpo" id="e-g4"></div></div></div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Últimos registros</h3><div class="corpo" id="e-tab"></div></div></div>
   </section>
 
@@ -1218,6 +1219,12 @@ function renderEventos() {
   $("#e-g1").innerHTML = linhaGrafico(contar(filtrado(PG, "Ano-mês").eventos, "Ano-mês").filter(p => p[0] !== "(vazio)").sort((a, b) => a[0].localeCompare(b[0])), { pg: PG, cf: ["eventos", "Ano-mês"], fmt: fmtYM });
   $("#e-g2").innerHTML = barras(contar(filtrado(PG, "Canil").eventos, "Canil").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["eventos", "Canil"] });
   $("#e-g3").innerHTML = rosca(contar(filtrado(PG, "Tipo de registro").eventos, "Tipo de registro").sort((a, b) => b[1] - a[1]), "registros", { pg: PG, cf: ["eventos", "Tipo de registro"] });
+  const INSTR = ["Convênio", "Contrato", "Pregão ou registro de preços (insumos)", "Credenciamento", "Sem instrumento"];
+  const cI = contar(filtrado(PG, "Instrumento utilizado").eventos, "Instrumento utilizado"), mI = Object.fromEntries(cI);
+  const outros = cI.filter(p => !INSTR.includes(p[0]) && p[0] !== "(vazio)");
+  const linhasI = INSTR.concat(outros.map(p => p[0])).map(n => [n, mI[n] || 0]);
+  const custoI = n => ev.filter(e => e["Instrumento utilizado"] === n).reduce((s, e) => s + (+e["Custo (R$)"] || 0), 0);
+  $("#e-g4").innerHTML = barras(linhasI, { pg: PG, cf: ["eventos", "Instrumento utilizado"] }) + `<div class="rodape-nota" style="margin-top:10px">Custo registrado: ${linhasI.map(([n]) => `${n}: ${fmtBRL(custoI(n))}`).join(" · ")}. As cinco opções aparecem mesmo sem registros; o pregão e o credenciamento dependem de o formulário 3 oferecê-las.</div>`;
   $("#e-tab").innerHTML = tabela("e-tab", [{ k: "Data" }, { k: "Cão" }, { k: "Canil" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Categoria" }, { k: "Situação" }, { k: "Local do atendimento", n: "Local" }, { k: "Instrumento utilizado", n: "Instrumento" }, { k: "Quem pagou" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], ev, { ordem: ["Data", -1] });
   animar($("#pg-eventos"));
 }
