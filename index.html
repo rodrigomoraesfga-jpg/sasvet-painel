@@ -408,6 +408,10 @@ input[readonly] { opacity: 0.75; }
 
 .msg.ok { color: var(--verde); }
 
+.caixa-login label, .form-us label { position: relative; }
+.olho { position: absolute; right: 6px; bottom: 6px; border: 0; background: transparent; color: #8a7a45; cursor: pointer; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 4px 6px; }
+.caixa-login input[type="password"], .caixa-login input.senha, .form-us input[type="password"], .form-us input.senha { padding-right: 78px; }
+.esqueci { display: block; margin: 10px auto 0; border: 0; background: transparent; color: var(--suave); text-decoration: underline; cursor: pointer; font-size: 12.5px; }
 .proto { margin-top: 14px; padding: 10px 12px; border-radius: 11px; background: rgba(212, 169, 63, 0.14); border: 1px dashed var(--ouro); font-size: 11.5px; line-height: 1.45; color: var(--suave); }
 
 #quem { font-size: 12px; color: var(--suave); text-align: right; line-height: 1.35; max-width: 230px; }
@@ -593,10 +597,12 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
     <form id="formLogin" autocomplete="off">
       <label>Número de polícia<input type="text" id="lgNum" inputmode="numeric" maxlength="8" autocomplete="username"></label>
       <label id="lgNomeBox" style="display:none">Identificação<input type="text" id="lgNome" readonly=""></label>
+      <label id="lgCodBox" style="display:none">Código recebido por e-mail<input type="text" id="lgCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
       <label>Senha<input type="password" id="lgSenha" autocomplete="current-password"></label>
       <label id="lgConfBox" style="display:none">Confirme a senha<input type="password" id="lgConf" autocomplete="new-password"></label>
       <div class="msg" id="lgMsg"></div>
       <button class="btn ouro" id="lgBtn" type="submit">Entrar</button>
+      <button class="esqueci" id="lgEsq" type="button">Esqueci minha senha</button>
     </form>
     <p class="proto"><b>Protótipo acadêmico.</b> A senha é verificada em servidor e os dados só são entregues após o login; os acessos ficam registrados. O serviço roda em conta Google do pesquisador e, para uso institucional, deve migrar para ambiente da Corporação.</p>
   </div></div></div>
@@ -735,6 +741,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
         <label>Identificação (posto e nome)<input type="text" id="usNome"></label>
         <label>Perfil<select id="usPerfil"><option>Consulta</option><option>Gestor</option></select></label>
         <label>Senha provisória<input type="password" id="usSenha" autocomplete="new-password"></label>
+        <label>E-mail (para recuperar a senha)<input type="text" id="usEmail" inputmode="email"></label>
         <button class="btn ouro" type="submit">Salvar</button>
       </form>
       <div class="msg" id="usMsg"></div>
@@ -1523,16 +1530,58 @@ function abrirSessao() {
 function telaLogin(modo = "entrar") {
   modoLogin = modo;
   $("#login").classList.add("on");
-  const troca = modo === "troca";
-  $("#lgConfBox").style.display = troca ? "block" : "none";
+  const troca = modo === "troca", pedir = modo === "pedir", redef = modo === "redefinir";
+  $("#lgConfBox").style.display = troca || redef ? "block" : "none";
+  $("#lgCodBox").style.display = redef ? "block" : "none";
+  $("#lgSenha").parentNode.style.display = pedir ? "none" : "block";
   $("#lgNomeBox").style.display = "none";
-  $("#loginSub").textContent = troca ? "Primeiro acesso · defina uma nova senha pessoal (mínimo de 8 caracteres, com letras e números)" : "Acesso restrito · informe seu número de polícia e senha";
-  $("#lgSenha").previousSibling.textContent = troca ? "Nova senha" : "Senha";
-  $("#lgBtn").textContent = troca ? "Salvar nova senha e entrar" : "Entrar";
-  $("#lgNum").readOnly = troca;
-  $("#lgSenha").autocomplete = troca ? "new-password" : "current-password";
-  $("#lgSenha").value = $("#lgConf").value = ""; if (!troca) msgLogin("");
-  (troca ? $("#lgSenha") : $("#lgNum")).focus();
+  $("#loginSub").textContent = troca ? "Primeiro acesso · defina uma nova senha pessoal (mínimo de 8 caracteres, com letras e números)"
+    : pedir ? "Recuperar senha · informe seu número de polícia para receber um código no e-mail cadastrado"
+    : redef ? "Digite o código recebido e a nova senha (mínimo de 8 caracteres, com letras e números)"
+    : "Acesso restrito · informe seu número de polícia e senha";
+  $("#lgSenha").previousSibling.textContent = troca || redef ? "Nova senha" : "Senha";
+  $("#lgBtn").textContent = troca ? "Salvar nova senha e entrar" : pedir ? "Enviar código" : redef ? "Salvar nova senha" : "Entrar";
+  $("#lgEsq").style.display = troca ? "none" : "block";
+  $("#lgEsq").textContent = pedir || redef ? "Voltar para o login" : "Esqueci minha senha";
+  $("#lgNum").readOnly = troca || redef;
+  $("#lgSenha").autocomplete = troca || redef ? "new-password" : "current-password";
+  $("#lgSenha").value = $("#lgConf").value = $("#lgCod").value = ""; ocultarSenhas(); if (!troca) msgLogin("");
+  (troca ? $("#lgSenha") : redef ? $("#lgCod") : $("#lgNum")).focus();
+}
+/* botão "mostrar" nos campos de senha */
+function ocultarSenhas() {
+  document.querySelectorAll("button.olho").forEach(b => { b.previousElementSibling.type = "password"; b.textContent = "mostrar"; b.setAttribute("aria-pressed", "false"); });
+}
+["#lgSenha", "#lgConf", "#usSenha"].forEach(id => {
+  const i = $(id), b = document.createElement("button");
+  b.type = "button"; b.className = "olho"; b.textContent = "mostrar"; b.setAttribute("aria-label", "Mostrar ou ocultar a senha"); b.setAttribute("aria-pressed", "false");
+  i.classList.add("senha");
+  b.onclick = () => { const ver = i.type === "password"; i.type = ver ? "text" : "password"; b.textContent = ver ? "ocultar" : "mostrar"; b.setAttribute("aria-pressed", String(ver)); };
+  i.after(b);
+});
+$("#lgEsq").onclick = () => telaLogin(modoLogin === "entrar" ? "pedir" : "entrar");
+async function recuperar() {
+  const btn = $("#lgBtn"), num = $("#lgNum").value.trim();
+  if (!numOk(num)) return msgLogin("Informe o número de polícia.");
+  const nova = $("#lgSenha").value, codigo = $("#lgCod").value.trim();
+  if (modoLogin === "redefinir") {
+    if (!/^\d{6}$/.test(codigo)) return msgLogin("Informe o código de 6 dígitos.");
+    if (nova !== $("#lgConf").value) return msgLogin("As senhas não conferem.");
+  }
+  btn.disabled = true; msgLogin("Aguarde…", true);
+  try {
+    if (modoLogin === "pedir") {
+      const r = await api("pedirCodigo", { num });
+      if (!r.ok) return msgLogin("O serviço de acesso ainda não tem a recuperação de senha. Procure o gestor.");
+      telaLogin("redefinir");
+      msgLogin("Se houver e-mail cadastrado, o código foi enviado (vale 15 minutos). Se não chegar, procure o gestor.", true);
+    } else {
+      const r = await api("redefinir", { num, codigo, nova });
+      if (!r.ok) return msgLogin(r.mensagem || "Código inválido ou vencido.");
+      telaLogin("entrar"); msgLogin("Senha alterada. Entre com a nova senha.", true);
+    }
+  } catch (err) { msgLogin("Não foi possível falar com o servidor de acesso. Tente de novo."); }
+  finally { btn.disabled = false; }
 }
 function encerrar(msg) {
   try { sessionStorage.removeItem(KS); } catch (e) { }
@@ -1543,6 +1592,7 @@ function encerrar(msg) {
 $("#formLogin").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = $("#lgBtn"); if (btn.disabled) return;
+  if (modoLogin === "pedir" || modoLogin === "redefinir") return recuperar();
   if (modoLogin === "troca") {
     const n = $("#lgSenha").value;
     if (n !== $("#lgConf").value) return msgLogin("As senhas não conferem.");
@@ -1581,7 +1631,7 @@ async function renderUsuarios() {
     USUARIOS = r.usuarios;
   } catch (e) { return msgUs("Não foi possível falar com o servidor de acesso."); }
   const dt = s => s ? new Date(s).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
-  $("#usLista").innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Número de polícia</th><th>Identificação</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead><tbody>${USUARIOS.map(u => `<tr><td>${esc(u.num)}</td><td>${esc(u.nome)}</td><td>${esc(u.perfil)}</td><td>${u.trocar ? "Troca de senha pendente" : "Ativo"}</td><td>${dt(u.ultimo_acesso)}</td><td>${u.num === SESSAO.num ? `<span style="color:var(--suave)">usuário atual</span>` : `<button class="btn peq perigo" data-rem="${esc(u.num)}">${confirmaRem === u.num ? "Confirmar remoção" : "Remover"}</button>`}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#usLista").innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Número de polícia</th><th>Identificação</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th>E-mail</th><th></th></tr></thead><tbody>${USUARIOS.map(u => `<tr><td>${esc(u.num)}</td><td>${esc(u.nome)}</td><td>${esc(u.perfil)}</td><td>${u.trocar ? "Troca de senha pendente" : "Ativo"}</td><td>${dt(u.ultimo_acesso)}</td><td>${esc(u.email || (u.perfil === "Gestor" ? "conta do serviço" : "—"))}</td><td>${u.num === SESSAO.num ? `<span style="color:var(--suave)">usuário atual</span>` : `<button class="btn peq perigo" data-rem="${esc(u.num)}">${confirmaRem === u.num ? "Confirmar remoção" : "Remover"}</button>`}</td></tr>`).join("")}</tbody></table></div>`;
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-rem]"); if (!b) return;
@@ -1593,16 +1643,18 @@ document.addEventListener("click", async e => {
 });
 $("#formUs").addEventListener("submit", async e => {
   e.preventDefault(); msgUs("");
-  const num = $("#usNum").value.trim(), nome = $("#usNome").value.trim(), perfil = $("#usPerfil").value, senha = $("#usSenha").value;
+  const num = $("#usNum").value.trim(), nome = $("#usNome").value.trim(), perfil = $("#usPerfil").value, senha = $("#usSenha").value, email = $("#usEmail").value.trim();
   if (!SESSAO || SESSAO.perfil !== "Gestor") return msgUs("Apenas o gestor pode cadastrar.");
   if (!numOk(num)) return msgUs("Informe o número de polícia com 6 a 8 dígitos.");
   if (nome.length < 5) return msgUs("Informe a identificação (posto e nome).");
-  if (senha.length < 8) return msgUs("A senha provisória deve ter ao menos 8 caracteres.");
+  const jaExiste = USUARIOS.some(u => u.num === num);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msgUs("E-mail inválido.");
+  if ((senha || !jaExiste) && senha.length < 8) return msgUs("A senha provisória deve ter ao menos 8 caracteres.");
   try {
-    const r = await api("salvarUsuario", { num, nome, perfil, senha });
+    const r = await api("salvarUsuario", { num, nome, perfil, senha, email });
     if (!r.ok) return msgUs(r.mensagem || "Não foi possível salvar.");
-    msgUs(r.criado ? "Usuário cadastrado. A troca da senha será exigida no primeiro acesso." : "Cadastro atualizado e senha redefinida. A troca será exigida no próximo acesso.", true);
-    $("#usSenha").value = ""; renderUsuarios();
+    msgUs(r.semSenha ? "Cadastro atualizado. A senha não foi alterada." : r.criado ? "Usuário cadastrado. A troca da senha será exigida no primeiro acesso." : "Cadastro atualizado e senha redefinida. A troca será exigida no próximo acesso.", true);
+    $("#usSenha").value = ""; $("#usEmail").value = ""; ocultarSenhas(); renderUsuarios();
   } catch (err) { msgUs("Não foi possível falar com o servidor de acesso."); }
 });
 
