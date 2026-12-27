@@ -312,6 +312,25 @@ html[data-tema="claro"] .tag.Prazo, html[data-tema="claro"] .tag.Vigente, html[d
 
 .btn-atu { display: inline-block; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--ouro,#9B8A5C); color: var(--ouro,#9B8A5C); font-weight: 700; font-size: 12px; text-decoration: none; white-space: nowrap; }
 
+.acoes-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.acoes-form:empty { display: none; }
+.guia { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.guia th, .guia td { white-space: normal !important; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.guia .btn-atu { font-size: 12px; }
+.guia-cards { margin-bottom: 16px; }
+.guia-cards .quadro p { font-size: 13px; line-height: 1.55; margin-bottom: 12px; color: var(--suave); }
+/* colunas da grade podem encolher: a tabela rola dentro do quadro em vez de ser cortada pela tela */
+.grade > * { min-width: 0; }
+@media (max-width: 700px) {
+  header.topo .conteudo, header.topo .conteudo > * { flex-wrap: wrap; min-width: 0; }
+}
+@media print { .acoes-form, #pg-forms { display: none !important; } }
+@media (max-width: 640px) {
+  .guia thead { display: none; }
+  .guia tr, .guia td { display: block; }
+  .guia tr { border-bottom: 1px solid var(--linha); padding: 8px 0; }
+  .guia td { border: 0; padding: 3px 0; }
+}
 .btn-atu:hover { background: var(--ouro,#9B8A5C); color: rgb(255, 255, 255); }
 
 @media print {
@@ -629,9 +648,36 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
     <p class="rodape-nota">Fonte: planilha SAS VET (formulários de cadastro, convênios e ocorrências). Os prazos são calculados com a data de hoje; os dados são lidos da planilha a cada abertura da página.</p>
   </section>
 
+  <!-- FORMULÁRIOS -->
+  <section class="pagina" id="pg-forms">
+    <div class="titulo-pg"><h2>Qual formulário preencher?</h2><p>O painel é alimentado por três formulários. Escolha pela situação. Depois de enviar, clique em Atualizar no alto da tela.</p></div>
+    <div id="forms-aviso"></div>
+    <div class="grade g3 guia-cards">
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>1 · Canil e instrumentos</h3><div class="corpo"><p>Para o canil e a forma como ele é atendido fora: convênio, contrato, valores, vigências, urgência, POP, kit e viatura.</p><div class="acoes-form" data-forms="1"></div></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>2 · Cadastro do cão</h3><div class="corpo"><p>Para o que identifica o cão: nome, microchip, raça, nascimento, canil, função e foto. Uma vez por cão e a cada correção.</p><div class="acoes-form" data-forms="2"></div></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>3 · Acompanhamento</h3><div class="corpo"><p>Para tudo o que acontece com o cão já cadastrado: vacina, vermífugo, doença, lesão, tratamento, exame e avaliação.</p><div class="acoes-form" data-forms="3"></div></div></div></div>
+    </div>
+    <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Por situação</h3><div class="corpo">
+      <table class="guia"><thead><tr><th>O que aconteceu</th><th>O que marcar no formulário</th><th>Abrir</th></tr></thead><tbody>
+        <tr><td>Canil novo, que não está na lista</td><td>Em "Canil", escolher "Outro canil (não está na lista)"</td><td data-forms="1"></td></tr>
+        <tr><td>Convênio ou contrato assinado, renovado, encerrado ou com novo valor</td><td>Escolher o canil e responder só o que mudou. As duas perguntas de Sim ou Não são obrigatórias</td><td data-forms="1"></td></tr>
+        <tr><td>Mudou o encarregado, o kit, o POP ou a viatura</td><td>Escolher o canil e responder só o que mudou</td><td data-forms="1"></td></tr>
+        <tr><td>Chegou cão novo</td><td>Preencher o cadastro. O microchip não pode se repetir</td><td data-forms="2"></td></tr>
+        <tr><td>Dado errado, foto nova ou transferência de canil</td><td>Usar o mesmo microchip e responder os campos obrigatórios e o que mudou. A ficha individual tem o botão "Atualizar cadastro", já preenchido</td><td data-forms="2"></td></tr>
+        <tr><td>Vacina, vermífugo, coleira ou antiparasitário aplicado</td><td>Tipo de registro: a medida aplicada</td><td data-forms="3"></td></tr>
+        <tr><td>Cão adoeceu ou se machucou</td><td>Tipo de registro: Ocorrência clínica (inclui custo e quem pagou)</td><td data-forms="3"></td></tr>
+        <tr><td>Iniciou ou terminou remédio</td><td>Tipo de registro: Tratamento medicamentoso</td><td data-forms="3"></td></tr>
+        <tr><td>Fez exame</td><td>Tipo de registro: Exames</td><td data-forms="3"></td></tr>
+        <tr><td>Avaliação periódica de aptidão</td><td>Tipo de registro: Avaliação periódica</td><td data-forms="3"></td></tr>
+        <tr><td>Cão aposentado, baixado do plantel ou morto</td><td>Tipo de registro: Avaliação periódica; em Conclusão de aptidão, "Dispensa definitiva"; anotar o motivo em Observações. O cão sai da contagem de ativos</td><td data-forms="3"></td></tr>
+      </tbody></table>
+      <div class="rodape-nota" style="margin-top:12px">Não envie duas vezes o mesmo registro: cada envio do formulário 3 vira um evento novo. Se o cão não aparecer na lista do formulário 3, cadastre-o antes no formulário 2 e aguarde alguns instantes.</div>
+    </div></div></div>
+  </section>
+
   <!-- VISÃO GERAL -->
   <section class="pagina" id="pg-visao">
-    <div class="titulo-pg"><h2>Visão geral da saúde dos cães</h2><p>Vacinação, vermifugação, ectoparasitas, avaliação periódica e rastreio de vetores, com a qualidade do cadastro. Em vermelho, o que precisa de ajuste (indicadores abaixo de 80% e pendências). Clique nas barras e fatias para filtrar a aba.</p></div>
+    <div class="titulo-pg"><h2>Visão geral da saúde dos cães</h2><p>Vacinação, vermifugação, ectoparasitas, avaliação periódica e rastreio de vetores, com a qualidade do cadastro. Em vermelho, o que precisa de ajuste (indicadores abaixo de 80% e pendências). Clique nas barras e fatias para filtrar a aba.</p><div class="acoes-form" data-forms="2,3"></div></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="visao"></div></div>
     <div class="grade g6" id="v-cards1"></div>
     <div class="grade g6" id="v-cards2"></div>
@@ -644,7 +690,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
 
   <!-- PENDÊNCIAS -->
   <section class="pagina" id="pg-pend">
-    <div class="titulo-pg"><h2>Pendências sanitárias</h2><p>Medidas vencidas, a vencer em até 30 dias e sem registro. Clique nas barras para filtrar a aba.</p></div>
+    <div class="titulo-pg"><h2>Pendências sanitárias</h2><p>Medidas vencidas, a vencer em até 30 dias e sem registro. Clique nas barras para filtrar a aba.</p><div class="acoes-form" data-forms="3"></div></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="pend"></div></div>
     <div class="grade g5" id="p-cards"></div>
     <div class="grade g-pen">
@@ -657,7 +703,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
 
   <!-- CANIS -->
   <section class="pagina" id="pg-canis">
-    <div class="titulo-pg"><h2>Canis e instrumentos de atendimento externo</h2><p>Convênios, contratos, prazos de vigência e estrutura de urgência por canil. Clique nas barras e fatias para filtrar a aba.</p></div>
+    <div class="titulo-pg"><h2>Canis e instrumentos de atendimento externo</h2><p>Convênios, contratos, prazos de vigência e estrutura de urgência por canil. Clique nas barras e fatias para filtrar a aba.</p><div class="acoes-form" data-forms="1"></div></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="canis"></div></div>
     <div class="grade g6" id="c-cards1"></div>
     <div class="grade g5" id="c-cards2"></div>
@@ -671,7 +717,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
 
   <!-- EVENTOS -->
   <section class="pagina" id="pg-eventos">
-    <div class="titulo-pg"><h2>Eventos, atendimentos e custos</h2><p>Ocorrências clínicas, tratamentos, tempo até o primeiro atendimento e despesas. Clique nas barras, fatias e pontos para filtrar a aba.</p></div>
+    <div class="titulo-pg"><h2>Eventos, atendimentos e custos</h2><p>Ocorrências clínicas, tratamentos, tempo até o primeiro atendimento e despesas. Clique nas barras, fatias e pontos para filtrar a aba.</p><div class="acoes-form" data-forms="3"></div></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="eventos"></div></div>
     <div class="grade g6" id="e-cards"></div>
     <div class="grade g-eve">
@@ -720,6 +766,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
       <label style="flex:2">Cão<select id="f-cao"></select></label>
       <button class="btn ouro" id="btnIrImprimir"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg></span> Ficha para impressão / PDF ›</button>
     </div></div>
+    <div class="acoes-form" data-forms="3,2" style="margin:0 0 12px"></div>
     <div class="quadro led" style="margin-bottom:16px"><div class="conteudo" id="f-id" style="padding:14px 18px;display:flex;flex-direction:row;gap:18px;align-items:center;flex-wrap:wrap"></div></div>
     <div class="grade g6" id="f-cards1"></div>
     <div class="grade g6" id="f-cards2"></div>
@@ -849,6 +896,7 @@ async function carregar() {
     }
     ["caes", "canis", "pend", "eventos"].forEach(n => D[n] = paraObjetos(r.dados[n] || []));
     D.quest = lerQuest(r.dados.quest);
+    lerLinks(r.links);
     $("#aviso").classList.remove("on");
     posCarga("Dados atualizados em " + new Date(r.em).toLocaleString("pt-BR"));
   } catch (e) {
@@ -1129,6 +1177,21 @@ const classe = s => String(s || "").normalize("NFD").replace(/[̀-ͯ\s]/g, "").r
 function tag(s) { if (!s) return ""; const k = classe(s); const m = /^Vence/.test(s) ? "Avencer" : /^Vigente|^Noprazo/.test(s) ? "Vigente" : k === "Pendente" ? "Pend" : k; return `<span class="tag ${m}">${esc(s)}</span>`; }
 let ordemTab = {};
 const LINK_OK = /^https:\/\/docs\.google\.com\/forms\//;
+/* links dos formulários: chegam do servidor só depois do login (não ficam no código público) */
+const FORM_NOMES = { 1: "Formulário 1 · Canil", 2: "Formulário 2 · Cadastrar cão", 3: "Formulário 3 · Registrar acompanhamento" };
+let FORMS = {};
+function montarLinksForm() {
+  document.querySelectorAll("[data-forms]").forEach(el => {
+    el.innerHTML = el.dataset.forms.split(",").map(n => FORMS[n] ? `<a class="btn-atu" href="${esc(FORMS[n])}" target="_blank" rel="noopener noreferrer">${FORM_NOMES[n]} ↗</a>` : "").join("");
+  });
+  const av = $("#forms-aviso");
+  if (av) av.innerHTML = Object.keys(FORMS).length ? "" : `<div class="vazio">Os links não vieram do servidor. Clique em Atualizar; se continuar, o serviço de acesso precisa ser reimplantado.</div>`;
+}
+function lerLinks(l) {
+  FORMS = {};
+  (l || []).forEach(x => { if (x && LINK_OK.test(x.url)) FORMS[x.n] = x.url; });
+  montarLinksForm();
+}
 function botaoAtu(url, rot) { return url && LINK_OK.test(url) ? `<a class="btn-atu" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Abre o formulário já preenchido com os dados atuais. Corrija ou complete e envie.">${rot || "Atualizar"}</a>` : ""; }
 function tabela(id, cols, rows, o = {}) {
   const st = ordemTab[id] || o.ordem || null;
@@ -1391,6 +1454,7 @@ function fotoDe(c, tam) {
 
 /* ================= navegação ================= */
 const ICONES = {
+  forms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
   visao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 17v-5M12 17V7M16 17v-8"/></svg>',
   pend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
@@ -1402,7 +1466,7 @@ const ICONES = {
   proj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-8"/><path d="M16 6h4v4"/></svg>',
   impressao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>'
 };
-const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["diag", "Diagnóstico", "Questionário das unidades"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["proj", "Projeção de custo", "Prevenção em 10 anos"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
+const PAGINAS = [["menu", "Menu inicial", "Ponto de partida"], ["forms", "Formulários", "Qual preencher em cada situação"], ["visao", "Visão geral", "Indicadores de saúde"], ["pend", "Pendências", "Vencidas e a vencer"], ["canis", "Canis e instrumentos", "Convênios e contratos"], ["eventos", "Eventos e custos", "Atendimentos e despesas"], ["diag", "Diagnóstico", "Questionário das unidades"], ["ficha", "Ficha individual", "Acompanhamento por cão"], ["proj", "Projeção de custo", "Prevenção em 10 anos"], ["impressao", "Ficha para PDF", "Imprimir ou salvar em PDF"], ["usuarios", "Usuários", "Cadastro de acesso (gestor)"]];
 function montarNav() {
   const lista = PAGINAS.filter(p => p[0] !== "usuarios" || (SESSAO && SESSAO.perfil === "Gestor"));
   $("#abas").innerHTML = lista.map(([id, nome]) => `<button data-ir="${id}">${ICONES[id]}${nome}</button>`).join("");
@@ -1586,6 +1650,7 @@ async function recuperar() {
 function encerrar(msg) {
   try { sessionStorage.removeItem(KS); } catch (e) { }
   SESSAO = null; SENHA_PROV = "";
+  lerLinks([]);
   document.querySelectorAll(".pagina").forEach(p => p.classList.remove("ativa"));
   telaLogin(); if (msg) msgLogin(msg);
 }
