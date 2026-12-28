@@ -691,7 +691,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
 
   <!-- PENDÊNCIAS -->
   <section class="pagina" id="pg-pend">
-    <div class="titulo-pg"><h2>Pendências sanitárias</h2><p>Medidas vencidas, a vencer em até 30 dias e sem registro. Clique nas barras para filtrar a aba.</p><div class="acoes-form" data-forms="3"></div></div>
+    <div class="titulo-pg"><h2>Pendências sanitárias</h2><p>Medidas vencidas, a vencer em até 30 dias e sem informação. Clique nas barras para filtrar a aba.</p><div class="acoes-form" data-forms="3"></div></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="pend"></div></div>
     <div class="grade g5" id="p-cards"></div>
     <div class="grade g-pen">
@@ -1101,7 +1101,7 @@ function cardHTML(rot, valor, o = {}) {
   </div></div>`;
 }
 function pillCard(rot, txt, o = {}) {
-  const k = /em dia|realizado|sim/i.test(txt) ? "ok" : /pendente|^não$/i.test(txt) && o.negativo !== false ? "no" : txt === "—" || /selecione/i.test(txt) ? "nd" : "am";
+  const k = /em dia|realizado|sim/i.test(txt) ? "ok" : /pendente|^não$/i.test(txt) && o.negativo !== false ? "no" : txt === "—" || /selecione|sem informação/i.test(txt) ? "nd" : "am";
   const c = o.tratamento ? (txt === "Sim" ? "am" : "ok") : k;
   const led = c === "ok" ? "verde" : c === "no" ? "verm" : c === "am" ? "ambar" : "";
   return `<div class="led ${led ? "v-" + led : ""}" style="animation:entra .6s ${(o.i || 0) * 60}ms both"><div class="conteudo card"><div class="rot">${esc(rot)}</div><div><span class="pill ${c}">${esc(txt)}</span></div></div></div>`;
@@ -1128,7 +1128,7 @@ function barrasEmpilhadas(rows, chave, serie, ordemSeries, o = {}) {
   const ss = ordemSeries.filter(s => rows.some(r => r[serie] === s));
   if (!cats.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
   const tot = cats.map(c => rows.filter(r => (r[chave] || "(vazio)") === c).length); const max = Math.max(...tot, 1);
-  const cor = { "Vencida": "#ff5d6c", "A vencer": "#ffb547", "Pendente": "#9fb4ff" };
+  const cor = { "Vencida": "#ff5d6c", "A vencer": "#ffb547", "Sem informação": "#9aa4b2" };
   return `<div class="hb">${cats.map((c, i) => {
     const trM = [[o.t, chave, c]];
     return `<div class="linha cl${cfEst(o.pg, trM)}"><span class="nome"${cfAt(o.pg, trM)} title="${esc(nm(c))}">${esc(nm(c))}</span><span class="trilho alto">${ss.map(s => {
@@ -1175,7 +1175,7 @@ function linhaGrafico(pares, o = {}) {
     ${pts.map((p, i) => { const tr = trOf(pares[i][0]); return `<circle class="${tr ? "cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)} cx="${p[0]}" cy="${p[1]}" r="4"><title>${esc(fm(pares[i][0]))}: ${pares[i][1]}</title></circle><text class="vn" x="${p[0]}" y="${p[1] - 9}" text-anchor="middle">${fmtInt(pares[i][1])}</text>${i % passo === 0 ? `<text x="${p[0]}" y="${H - 4}" text-anchor="middle">${esc(fm(pares[i][0]))}</text>` : ""}`; }).join("")}</svg></div>`;
 }
 const classe = s => String(s || "").normalize("NFD").replace(/[̀-ͯ\s]/g, "").replace(/[^A-Za-z]/g, "");
-function tag(s) { if (!s) return ""; const k = classe(s); const m = /^Vence/.test(s) ? "Avencer" : /^Vigente|^Noprazo/.test(s) ? "Vigente" : k === "Pendente" ? "Pend" : k; return `<span class="tag ${m}">${esc(s)}</span>`; }
+function tag(s) { if (!s) return ""; const k = classe(s); const m = /^Vence/.test(s) ? "Avencer" : /^Vigente|^Noprazo/.test(s) ? "Vigente" : k === "Pendente" || k === "Seminformacao" ? "Pend" : k; return `<span class="tag ${m}">${esc(s)}</span>`; }
 let ordemTab = {};
 const LINK_OK = /^https:\/\/docs\.google\.com\/forms\//;
 /* links dos formulários: chegam do servidor só depois do login (não ficam no código público) */
@@ -1255,9 +1255,9 @@ function renderVisao() {
 function renderPend() {
   const PG = "pend", { pend } = filtrado(PG);
   const por = s => pend.filter(p => p["Situação"] === s).length;
-  const c = [["Pendências abertas", pend.length, "int", pend.length > 0, ""], ["Vencidas", por("Vencida"), "int", por("Vencida") > 0, ""], ["A vencer (até 30 dias)", por("A vencer"), "int", false, "ambar"], ["Sem registro (pendentes)", por("Pendente"), "int", por("Pendente") > 0, ""], ["Cães com pendência", unicos(pend, p => p["Cão"]).length, "int", unicos(pend, p => p["Cão"]).length > 0, ""]];
+  const c = [["Pendências abertas", pend.length, "int", pend.length > 0, ""], ["Vencidas", por("Vencida"), "int", por("Vencida") > 0, ""], ["A vencer (até 30 dias)", por("A vencer"), "int", false, "ambar"], ["Sem informação", por("Sem informação"), "int", false, ""], ["Cães com pendência", unicos(pend, p => p["Cão"]).length, "int", unicos(pend, p => p["Cão"]).length > 0, ""]];
   $("#p-cards").innerHTML = c.map(([r, v, f, neg, cor], i) => cardHTML(r, fmtInt(v), { v, f, i, cor, neg })).join("");
-  $("#p-g1").innerHTML = barrasEmpilhadas(filtrado(PG, ["Medida", "Situação"]).pend, "Medida", "Situação", ["Vencida", "A vencer", "Pendente"], { pg: PG, t: "pend" });
+  $("#p-g1").innerHTML = barrasEmpilhadas(filtrado(PG, ["Medida", "Situação"]).pend, "Medida", "Situação", ["Vencida", "A vencer", "Sem informação"], { pg: PG, t: "pend" });
   $("#p-g2").innerHTML = barras(contar(filtrado(PG, "Canil").pend, "Canil").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["pend", "Canil"] });
   $("#p-g3").innerHTML = barras(contar(filtrado(PG, "Companhia · pelotão").pend, "Companhia · pelotão").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["pend", "Companhia · pelotão"] });
   $("#p-tab").innerHTML = tabela("p-tab", [{ k: "Canil" }, { k: "Cão" }, { k: "Companhia · pelotão" }, { k: "Medida" }, { k: "Situação", tag: 1 }, { k: "Vencimento" }, { k: "Dias para o vencimento", n: "Dias", dias: 1 }], pend, { ordem: ["Dias para o vencimento", 1] });
@@ -1398,7 +1398,9 @@ function dadosFicha() {
   return { c, pend: D.pend.filter(p => p["Cão"] === c["Cão"] && p["Canil"] === c["Canil"]), ag: agenda(c), hist: D.eventos.filter(e => e["Cão"] === c["Cão"] && e["Canil"] === c["Canil"]) };
 }
 const infoFicha = c => [["Raça", c["Raça"] || "—"], ["Sexo", c["Sexo"] || "—"], ["Idade", c["Idade (anos)"] == null ? "—" : fmtDec(c["Idade (anos)"], 1) + " anos"], ["Função", c["Função"] || "—"], ["Companhia · pelotão", c["Companhia · pelotão"] || "—"], ["Última avaliação", c["Última avaliação"] ? fmtData(c["Última avaliação"]) : "Sem avaliação"]];
-const progFicha = c => [["Vacinação", sn(c["P1 vacinação em dia"], "Em dia", "Pendente")], ["Vermifugação", sn(c["P2 vermifugação em dia"], "Em dia", "Pendente")], ["Ectoparasitas", sn(c["P3 ectoparasitas em dia"], "Em dia", "Pendente")], ["Avaliação periódica", sn(c["P4 avaliação periódica"], "Em dia", "Pendente")], ["Rastreio de vetores", sn(c["P5 rastreio de vetores"], "Realizado", "Pendente")], ["Em tratamento", sn(c["Em tratamento"], "Sim", "Não")]];
+const semPr = (c, p, ok, vencido) => c[p] === 1 ? ok : c[p] === 0 ? (vencido ? "Pendente" : "Sem informação") : "—";
+const temVenc = (c, ms) => ms.some(m => c[m] === "Vencida");
+const progFicha = c => [["Vacinação", semPr(c, "P1 vacinação em dia", "Em dia", temVenc(c, ["V10", "Antirrábica", "Tosse dos canis"]))], ["Vermifugação", semPr(c, "P2 vermifugação em dia", "Em dia", temVenc(c, ["Vermifugação"]))], ["Ectoparasitas", semPr(c, "P3 ectoparasitas em dia", "Em dia", temVenc(c, ["Coleira", "Antiparasitário oral"]))], ["Avaliação periódica", semPr(c, "P4 avaliação periódica", "Em dia", !!c["Última avaliação"])], ["Rastreio de vetores", semPr(c, "P5 rastreio de vetores", "Realizado", false)], ["Em tratamento", sn(c["Em tratamento"], "Sim", "Não")]];
 function tabMedidas(c) {
   return `<div class="tab-wrap"><table><thead><tr>${MEDIDAS.map(m => `<th>${m[0]}</th><th>Próxima</th>`).join("")}</tr></thead><tbody><tr>${MEDIDAS.map(m => `<td>${esc(c[m[1]] || "—")}</td><td>${c[m[2]] ? fmtData(c[m[2]]) : "—"}</td>`).join("")}</tr></tbody></table></div>`;
 }
