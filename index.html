@@ -601,7 +601,8 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
 
 .sec-tit p { color: var(--suave); font-size: 13px; margin-top: 3px; }
 
-.leg i.q { display: inline-block; width: 11px; height: 11px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; }</style>
+.leg i.q { display: inline-block; width: 11px; height: 11px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; }#e-ref .g6{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}#e-ref .card>*:last-child{font-size:26px}
+</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAS VET · Painel Gerencial</title>
@@ -653,14 +654,14 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
     <div class="titulo-pg"><h2>Qual formulário preencher?</h2><p>O painel é alimentado por três formulários. Escolha pela situação. Depois de enviar, clique em Atualizar no alto da tela.</p></div>
     <div id="forms-aviso"></div>
     <div class="grade g3 guia-cards">
-      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>1 · Canil e instrumentos</h3><div class="corpo"><p>Para o canil e a forma como ele é atendido fora: convênio, contrato, valores, vigências, urgência, POP, kit e viatura.</p><div class="acoes-form" data-forms="1"></div></div></div></div>
+      <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>1 · Canil e instrumentos</h3><div class="corpo"><p>Para o canil e a forma como ele é atendido fora: convênio, contrato, registro de preços, valores, vigências, urgência, POP, kit e viatura.</p><div class="acoes-form" data-forms="1"></div></div></div></div>
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>2 · Cadastro do cão</h3><div class="corpo"><p>Para o que identifica o cão: nome, microchip, raça, nascimento, canil, função e foto. Uma vez por cão e a cada correção.</p><div class="acoes-form" data-forms="2"></div></div></div></div>
       <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>3 · Acompanhamento</h3><div class="corpo"><p>Para tudo o que acontece com o cão já cadastrado: vacina, vermífugo, doença, lesão, tratamento, exame e avaliação.</p><div class="acoes-form" data-forms="3"></div></div></div></div>
     </div>
     <div class="quadro led"><div class="conteudo" style="padding:16px 18px"><h3>Por situação</h3><div class="corpo">
       <table class="guia"><thead><tr><th>O que aconteceu</th><th>O que marcar no formulário</th><th>Abrir</th></tr></thead><tbody>
         <tr><td>Canil novo, que não está na lista</td><td>Em "Canil", escolher "Outro canil (não está na lista)"</td><td data-forms="1"></td></tr>
-        <tr><td>Convênio ou contrato assinado, renovado, encerrado ou com novo valor</td><td>Escolher o canil e responder só o que mudou. As duas perguntas de Sim ou Não são obrigatórias</td><td data-forms="1"></td></tr>
+        <tr><td>Convênio, contrato ou registro de preços assinado, renovado, encerrado ou com novo valor</td><td>Escolher o canil e responder só o que mudou. As duas perguntas de Sim ou Não são obrigatórias</td><td data-forms="1"></td></tr>
         <tr><td>Mudou o encarregado, o kit, o POP ou a viatura</td><td>Escolher o canil e responder só o que mudou</td><td data-forms="1"></td></tr>
         <tr><td>Chegou cão novo</td><td>Preencher o cadastro. O microchip não pode se repetir</td><td data-forms="2"></td></tr>
         <tr><td>Dado errado, foto nova ou transferência de canil</td><td>Usar o mesmo microchip e responder os campos obrigatórios e o que mudou. A ficha individual tem o botão "Atualizar cadastro", já preenchido</td><td data-forms="2"></td></tr>
@@ -703,7 +704,7 @@ html[data-tema="claro"] .sem.no { color: rgb(196, 34, 47); }
 
   <!-- CANIS -->
   <section class="pagina" id="pg-canis">
-    <div class="titulo-pg"><h2>Canis e instrumentos de atendimento externo</h2><p>Convênios, contratos, prazos de vigência e estrutura de urgência por canil. Clique nas barras e fatias para filtrar a aba.</p><div class="acoes-form" data-forms="1"></div></div>
+    <div class="titulo-pg"><h2>Canis e instrumentos de atendimento externo</h2><p>Convênios, contratos, registros de preços, prazos de vigência e estrutura de urgência por canil. Clique nas barras e fatias para filtrar a aba.</p><div class="acoes-form" data-forms="1"></div></div>
     <div class="filtros led"><div class="conteudo" style="display:flex;gap:12px;flex-wrap:wrap;width:100%;padding:12px 14px" data-filtros="canis"></div></div>
     <div class="grade g6" id="c-cards1"></div>
     <div class="grade g5" id="c-cards2"></div>
@@ -827,7 +828,7 @@ const LOGO_ROCCA = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADgCAYAAA
 function logos(r = document) { r.querySelectorAll("img[data-logo]").forEach(i => i.src = i.dataset.logo === "pmmg" ? LOGO_PMMG : LOGO_ROCCA); }
 logos();
 const COLS_NUM = new Set(["Idade (anos)","Ativo","P1 vacinação em dia","P2 vermifugação em dia","P3 ectoparasitas em dia","P4 avaliação periódica","P5 rastreio de vetores","Sem avaliação no programa","Ocorrências em andamento","Ocorrências registradas","Em tratamento","Q1 campos preenchidos","Q1 campos exigidos","Valor anual total (R$)","Convênio — valor anual (R$)","Convênio — dias para o término","Contrato — valor anual (R$)","Contrato — dias para o término","Executado — convênio (R$)","Executado — contrato (R$)","Executado nos instrumentos (R$)","Custo total registrado (R$)","Registros com custo","Cães ativos","Dias para o vencimento","Custo (R$)","Horas até o primeiro atendimento","Dias de afastamento"]);
-const COLS_DATA = new Set(["Nascimento","Próx. V10","Próx. antirrábica","Próx. tosse","Próx. vermifugação","Próx. coleira","Próx. oral","Última avaliação","Convênio — início","Convênio — término","Contrato — início","Contrato — término","Vencimento","Data"]);
+const COLS_DATA = new Set(["Nascimento","Próx. V10","Próx. antirrábica","Próx. tosse","Próx. vermifugação","Próx. coleira","Próx. oral","Última avaliação","Convênio — início","Convênio — término","Contrato — início","Contrato — término","Registro de preços — término","Vencimento","Data"]);
 
 /* ================= utilidades ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1015,7 +1016,7 @@ const ymDe = d => d instanceof Date ? d.getFullYear() + "-" + String(d.getMonth(
 /* filtro de tempo por mês: em cada aba, a data que faz sentido para ela */
 const TEMPO = {
   pend: { t: "pend", rot: "Vencimento · de (mês)", rot2: "Vencimento · até (mês)", meses: r => [ymDe(r["Vencimento"])] },
-  canis: { t: "canis", rot: "Término do instrumento · de (mês)", rot2: "Término do instrumento · até (mês)", meses: r => [ymDe(r["Convênio — término"]), ymDe(r["Contrato — término"])] },
+  canis: { t: "canis", rot: "Término do instrumento · de (mês)", rot2: "Término do instrumento · até (mês)", meses: r => [ymDe(r["Convênio — término"]), ymDe(r["Contrato — término"]), ymDe(r["Registro de preços — término"])] },
   diag: { t: "quest", rot: "Resposta · de (mês)", rot2: "Resposta · até (mês)", meses: r => [ymDe(r._ts)] },
   eventos: { t: "eventos", rot: "Registros · de (mês)", rot2: "Registros · até (mês)", meses: r => [r["Ano-mês"] || ymDe(r["Data"])] }
 };
@@ -1156,7 +1157,7 @@ function colunasDuplas(canis, o = {}) {
   const h = v => Math.max(v / max * 86, v ? 3 : 0);
   return `<div class="cols dupla">${dados.map(([r, nc, nd], i) => { const tr = o.cf ? [[o.cf[0], o.cf[1], r]] : null;
     return `<div class="c${tr ? " cl" + cfEst(o.pg, tr) : ""}"${cfAt(o.pg, tr)} title="${esc(r)}: ${nc} canis · ${fmtInt(nd)} cães ativos${tr ? " · clique para filtrar" : ""}"><div class="par2"><div class="b"><em>${fmtInt(nc)}</em><i data-h="${h(nc)}" style="transition-delay:${i * 50}ms"></i></div><div class="b s2"><em>${fmtInt(nd)}</em><i data-h="${h(nd)}" style="transition-delay:${i * 50 + 40}ms"></i></div></div><span>${esc(String(r).replace(/ RPM| ª RPM/, ""))}</span></div>`; }).join("")}</div>
-    <div class="leg"><span><b style="background:var(--led1)"></b>Canis</span><span><b style="background:var(--led3)"></b>Cães ativos</span><span style="flex-basis:100%">Cães dos canis do interior: declarados no questionário, até o cadastro individual.</span></div>`;
+    <div class="leg"><span><b style="background:var(--led1)"></b>Canis</span><span><b style="background:var(--led3)"></b>Cães ativos</span></div>`;
 }
 function linhaGrafico(pares, o = {}) {
   if (!pares.length) return `<div class="vazio">Sem dados para os filtros escolhidos.</div>`;
@@ -1263,11 +1264,11 @@ function renderPend() {
   animar($("#pg-pend"));
 }
 const diasTerm = (r, p) => { const d = r[p + " — término"]; if (d instanceof Date) return dias(d); const x = r[p + " — dias para o término"]; if (x != null && x !== "") return x; return r[p] === "Sim" ? "sem data" : null; };
-const NOTA_VALORES = `<div style="color:var(--suave);font-size:12px;margin-top:10px;line-height:1.5"><b>Previsto</b>: soma dos valores de convênio e contrato informados (levantamento e formulário 1); nem todos são anuais, ver origem no levantamento. <b>Executado</b>: custos registrados no formulário 3 com convênio ou contrato, nos últimos 12 meses. Enquanto os canis não registrarem custos, o executado aparece zerado.</div>`;
+const NOTA_VALORES = `<div style="color:var(--suave);font-size:12px;margin-top:10px;line-height:1.5"><b>Previsto</b>: soma dos valores de convênio e contrato informados (levantamento e formulário 1; o registro de preços não entra, porque a ata não obriga a gastar); nem todos são anuais, ver origem no levantamento. <b>Executado</b>: custos registrados no formulário 3 com convênio, contrato ou registro de preços, nos últimos 12 meses. Enquanto os canis não registrarem custos, o executado aparece zerado.</div>`;
 function renderCanis() {
   const PG = "canis", { canis } = filtrado(PG); const n = k => v => canis.filter(c => c[k] === v).length;
   const semInstr = n("Cobertura")("Sem instrumento"), semInfo = n("Cobertura")("Não informado");
-  const c1 = [["Canis registrados", canis.length, false], ["Com convênio (ações ordinárias)", n("Convênio")("Sim"), false], ["Com contrato (urgência)", n("Contrato")("Sim"), false], ["Sem instrumento", semInstr, semInstr > 0], ["Atendimento 24 h", n("Atendimento 24 horas")("Sim"), false], ["Contrarreferência", n("Referência e contrarreferência")("Sim"), false]];
+  const c1 = [["Canis registrados", canis.length, false], ["Com convênio", n("Convênio")("Sim"), false], ["Com contrato", n("Contrato")("Sim"), false], ["Com registro de preços", n("Registro de preços")("Sim"), false], ["Sem instrumento", semInstr, semInstr > 0], ["Atendimento 24 h", n("Atendimento 24 horas")("Sim"), false], ["Contrarreferência", n("Referência e contrarreferência")("Sim"), false]];
   $("#c-cards1").innerHTML = c1.map(([r, v, neg], i) => cardHTML(r, fmtInt(v), { v, i, neg })).join("");
   const venc = canis.filter(c => c["Situação geral dos instrumentos"] === "Vencido").length, avc = canis.filter(c => /^Vence em/.test(c["Situação geral dos instrumentos"])).length;
   const c2 = [["Sem informação", semInfo, "int", semInfo > 0, ""], ["Instrumentos vencidos", venc, "int", venc > 0, ""], ["Vencem em até 120 dias", avc, "int", false, avc ? "ambar" : ""], ["Valor previsto informado", soma(canis, c => c["Valor anual total (R$)"]), "brl", false, ""], ["Executado (12 meses)", soma(canis, c => c["Executado nos instrumentos (R$)"]), "brl", false, ""]];
@@ -1275,8 +1276,8 @@ function renderCanis() {
   $("#c-g1").innerHTML = rosca(contar(filtrado(PG, "Cobertura").canis, "Cobertura").sort((a, b) => b[1] - a[1]), "canis", { pg: PG, cf: ["canis", "Cobertura"] });
   $("#c-g2").innerHTML = barras(contar(filtrado(PG, "Situação geral dos instrumentos").canis, "Situação geral dos instrumentos").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["canis", "Situação geral dos instrumentos"] });
   $("#c-g3").innerHTML = colunasDuplas(filtrado(PG, "RPM").canis, { pg: PG, cf: ["canis", "RPM"] });
-  const linhas = canis.map(r => Object.assign({}, r, { "Dias convênio": diasTerm(r, "Convênio"), "Dias contrato": diasTerm(r, "Contrato") }));
-  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Valor anual total (R$)", n: "Previsto (R$)", moeda: 1 }, { k: "Executado nos instrumentos (R$)", n: "Executado (R$)", moeda: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "POP de urgência", n: "POP urgência" }, { k: "Kit de primeiros socorros", n: "Kit" }, { k: "Viatura adaptada", n: "Viatura" }, { k: "Cães ativos", n: "Cães" }, { k: "Fonte dos cães", n: "Fonte dos cães" }, { k: "Link de atualização", n: "Cadastro", link: 1 }], linhas, { ordem: ["Canil", 1] }) + NOTA_VALORES;
+  const linhas = canis.map(r => Object.assign({}, r, { "Dias convênio": diasTerm(r, "Convênio"), "Dias contrato": diasTerm(r, "Contrato"), "Dias registro": diasTerm(r, "Registro de preços") }));
+  $("#c-tab").innerHTML = tabela("c-tab", [{ k: "Canil" }, { k: "RPM" }, { k: "Cobertura" }, { k: "Convênio — instituição", n: "Convênio" }, { k: "Convênio — término" }, { k: "Dias convênio", n: "Dias para vencer (convênio)", dias: 1 }, { k: "Contrato — contratada", n: "Contratada" }, { k: "Contrato — término" }, { k: "Dias contrato", n: "Dias para vencer (contrato)", dias: 1 }, { k: "Registro de preços", n: "Registro de preços" }, { k: "Registro de preços — fornecedor", n: "Fornecedor (RP)" }, { k: "Registro de preços — término", n: "Término (RP)" }, { k: "Dias registro", n: "Dias para vencer (RP)", dias: 1 }, { k: "Situação geral dos instrumentos", n: "Situação", tag: 1 }, { k: "Valor anual total (R$)", n: "Previsto (R$)", moeda: 1 }, { k: "Executado nos instrumentos (R$)", n: "Executado (R$)", moeda: 1 }, { k: "Atendimento 24 horas", n: "24 h" }, { k: "POP de urgência", n: "POP urgência" }, { k: "Kit de primeiros socorros", n: "Kit" }, { k: "Viatura adaptada", n: "Viatura" }, { k: "Cães ativos", n: "Cães" }, { k: "Fonte dos cães", n: "Fonte dos cães" }, { k: "Link de atualização", n: "Cadastro", link: 1 }], linhas, { ordem: ["Canil", 1] }) + NOTA_VALORES;
   animar($("#pg-canis"));
 }
 function renderEventos() {
@@ -1290,15 +1291,15 @@ function renderEventos() {
   $("#e-g1").innerHTML = linhaGrafico(contar(filtrado(PG, "Ano-mês").eventos, "Ano-mês").filter(p => p[0] !== "(vazio)").sort((a, b) => a[0].localeCompare(b[0])), { pg: PG, cf: ["eventos", "Ano-mês"], fmt: fmtYM });
   $("#e-g2").innerHTML = barras(contar(filtrado(PG, "Canil").eventos, "Canil").sort((a, b) => b[1] - a[1]), { pg: PG, cf: ["eventos", "Canil"] });
   $("#e-g3").innerHTML = rosca(contar(filtrado(PG, "Tipo de registro").eventos, "Tipo de registro").sort((a, b) => b[1] - a[1]), "registros", { pg: PG, cf: ["eventos", "Tipo de registro"] });
-  const INSTR = ["Convênio", "Contrato", "Pregão ou registro de preços (insumos)", "Credenciamento", "Sem instrumento"];
+  const INSTR = ["Convênio", "Contrato", "Registro de preços", "Credenciamento", "Sem instrumento"];
   const cI = contar(filtrado(PG, "Instrumento utilizado").eventos, "Instrumento utilizado"), mI = Object.fromEntries(cI);
   const outros = cI.filter(p => !INSTR.includes(p[0]) && p[0] !== "(vazio)");
   const linhasI = INSTR.concat(outros.map(p => p[0])).map(n => [n, mI[n] || 0]);
   const custoI = n => ev.filter(e => e["Instrumento utilizado"] === n).reduce((s, e) => s + (+e["Custo (R$)"] || 0), 0);
-  $("#e-g4").innerHTML = barras(linhasI, { pg: PG, cf: ["eventos", "Instrumento utilizado"] }) + `<div class="rodape-nota" style="margin-top:10px">Custo registrado: ${linhasI.map(([n]) => `${n}: ${fmtBRL(custoI(n))}`).join(" · ")}. As cinco opções aparecem mesmo sem registros; o pregão e o credenciamento dependem de o formulário 3 oferecê-las.</div>`;
+  $("#e-g4").innerHTML = barras(linhasI, { pg: PG, cf: ["eventos", "Instrumento utilizado"] }) + `<div class="rodape-nota" style="margin-top:10px">Custo registrado: ${linhasI.map(([n]) => `${n}: ${fmtBRL(custoI(n))}`).join(" · ")}. As cinco opções aparecem mesmo sem registros; o credenciamento depende de o formulário 3 oferecê-lo.</div>`;
   const REF_N = 152, REF_HOM = 277431.96, REF_EST = 376730.60, cao1 = PROJ_PADRAO.prev + PROJ_PADRAO.outros;
-  const regPreg = ev.filter(e => e["Instrumento utilizado"] === "Pregão ou registro de preços (insumos)").reduce((s, e) => s + (+e["Custo (R$)"] || 0), 0);
-  $("#e-ref").innerHTML = `<div class="grade g6">${[["Valor homologado (anual)", fmtBRL(REF_HOM)], ["Valor estimado", fmtBRL(REF_EST)], ["Insumos por cão/ano", fmtBRL(cao1)], ["Prevenção por cão/ano", fmtBRL(PROJ_PADRAO.prev)], ["Demais por cão/ano", fmtBRL(PROJ_PADRAO.outros)], ["Custo registrado (pregão)", fmtBRL(regPreg)]].map(([r, v], i) => cardHTML(r, v, { i })).join("")}</div><div class="rodape-nota" style="margin-top:10px">Referência fixa, não filtrada: valor homologado do Pregão n.º 32/2026 (PNCP) dividido por ${REF_N} cães. A divisão entre prevenção e demais segue a proporção do Plano Sanitário 2026 e é premissa. O valor depende de confirmação em empenho. O custo registrado soma só os eventos lançados com esse instrumento e respeita os filtros acima.</div>`;
+  const regPreg = ev.filter(e => e["Instrumento utilizado"] === "Registro de preços").reduce((s, e) => s + (+e["Custo (R$)"] || 0), 0);
+  $("#e-ref").innerHTML = `<div class="grade g6">${[["Valor homologado (anual)", fmtBRL(REF_HOM)], ["Valor estimado", fmtBRL(REF_EST)], ["Insumos por cão/ano", fmtBRL(cao1)], ["Prevenção por cão/ano", fmtBRL(PROJ_PADRAO.prev)], ["Demais por cão/ano", fmtBRL(PROJ_PADRAO.outros)], ["Custo registrado (reg. de preços)", fmtBRL(regPreg)]].map(([r, v], i) => cardHTML(r, v, { i })).join("")}</div><div class="rodape-nota" style="margin-top:10px">Referência fixa, não filtrada: valor homologado do Pregão n.º 32/2026 (PNCP) dividido por ${REF_N} cães. A divisão entre prevenção e demais segue a proporção do Plano Sanitário 2026 e é premissa. O valor depende de confirmação em empenho. O custo registrado soma só os eventos lançados com esse instrumento e respeita os filtros acima.</div>`;
   $("#e-tab").innerHTML = tabela("e-tab", [{ k: "Data" }, { k: "Cão" }, { k: "Canil" }, { k: "Tipo de registro", n: "Tipo" }, { k: "Categoria" }, { k: "Situação" }, { k: "Local do atendimento", n: "Local" }, { k: "Instrumento utilizado", n: "Instrumento" }, { k: "Quem pagou" }, { k: "Custo (R$)", n: "Custo", moeda: 1 }], ev, { ordem: ["Data", -1] });
   animar($("#pg-eventos"));
 }
@@ -1386,7 +1387,7 @@ const MEDIDAS = [["Vacina polivalente", "V10", "Próx. V10"], ["Antirrábica", "
 function agenda(c) {
   const l = [];
   MEDIDAS.forEach(([n, , p]) => { if (c[p]) l.push({ Medida: n, "Próxima data": c[p] }); });
-  if (c["Última avaliação"]) { const d = new Date(c["Última avaliação"]); d.setDate(d.getDate() + ((c["Idade (anos)"] || 0) > 7 ? 183 : 365)); l.push({ Medida: "Avaliação periódica", "Próxima data": d }); }
+  if (c["Última avaliação"]) { const d = new Date(c["Última avaliação"]); d.setDate(d.getDate() + ((c["Idade (anos)"] || 0) >= 8 ? 183 : 365)); l.push({ Medida: "Avaliação periódica", "Próxima data": d }); }
   l.forEach(r => { r["Dias até a data"] = dias(r["Próxima data"]); r["Situação da ação"] = r["Dias até a data"] < 0 ? "Vencida" : r["Dias até a data"] <= 30 ? "A vencer" : "No prazo"; });
   return l;
 }
@@ -1481,7 +1482,7 @@ function ir(id) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) ir(b.dataset.ir); });
 /* ================= projeção do custo preventivo (10 anos) ================= */
-const PROJ_PADRAO = { prev: 1486.02, prevS: 1486.02, outros: 339.19, outrosS: 339.19, consulta: 218.25, senior: 7, saida: 10, antecip: 8, entrada: 1, doses: 3, dose: 31.746, renova: 1 };
+const PROJ_PADRAO = { prev: 1486.02, prevS: 1486.02, outros: 339.19, outrosS: 339.19, consulta: 218.25, senior: 8, saida: 10, antecip: 8, entrada: 1, doses: 3, dose: 31.746, renova: 1 };
 // prev e outros: valor homologado do Pregão 32/2026 (R$ 277.431,96), dividido por 152 cães e repartido na proporção do Plano Sanitário 2026 (R$ 306.833,30 e R$ 70.036,95); consulta: Apêndice I do projeto.
 let PROJ_P = Object.assign({}, PROJ_PADRAO);
 function projetar(nasc, P, ano0) {
